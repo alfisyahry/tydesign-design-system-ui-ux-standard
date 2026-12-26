@@ -2,8 +2,14 @@
 
 ## Unreleased
 
-- README rewritten as a detailed product page: the problem, who it is for,
-  real-world behavior coverage, proof by tests. Standard unchanged (3.2.2).
+- README rebuilt in the shape of a mature product page: centered logo,
+  tagline, badges (release, license, CI, standard version, chapters, tests),
+  quick navigation, quick start with real commands, paired titled
+  screenshots, how it works, grouped features, the 41 chapters, installation
+  options, configuration, operations and troubleshooting, development,
+  architecture, security, about, references. New TyDesign logo in
+  `assets/logo.svg` and `assets/logo.png`. Release notes for v3.2.2 prepared
+  ready to paste in `RELEASE.md`. Standard unchanged (3.2.2).
 
 ## 3.2.2 — 2026-12-26
 
