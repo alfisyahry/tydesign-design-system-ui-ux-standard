@@ -6,14 +6,19 @@ on:
 
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Required files exist
         run: |
           for f in DESIGN.md README.md LICENSE CHANGELOG.md RELEASE.md \
                    skills/tydesign/SKILL.md skills/tydesign/skill.yaml \
-                   docs/ARCHITECTURE.md docs/adr/README.md examples/index.html; do
+                   docs/ARCHITECTURE.md docs/adr/README.md \
+                   examples/index.html examples/tokens.css \
+                   examples/fonts/tydesign-sans-regular.woff2 \
+                   examples/fonts/tydesign-sans-bold.woff2 \
+                   examples/fonts/LICENSE.txt \
+                   tools/tokens.mjs tests/run.mjs; do
             test -f "$f" || { echo "missing: $f"; exit 1; }
           done
       - name: Local markdown links resolve
@@ -31,3 +36,24 @@ jobs:
           print("\n".join(bad) if bad else "all local links resolve")
           sys.exit(1 if bad else 0)
           PY
+
+  standard-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Pinned environment: visual baselines are only authoritative on
+      # this exact runner OS (ubuntu-24.04, PINNED_OS in tests/run.mjs)
+      # with this exact Chromium (PINNED_CHROMIUM) and the bundled font.
+      # Never use ubuntu-latest or @stable here; CI never writes baselines.
+      - name: Install pinned headless Chrome shell
+        run: |
+          npx -y @puppeteer/browsers install chrome-headless-shell@160.0.8195.19 --path "$RUNNER_TEMP/browsers" \
+            | tee /tmp/chrome-install.txt
+          CHROME_BIN="$(grep -oE '/[^ ]*chrome-headless-shell' /tmp/chrome-install.txt | tail -1)"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          test -x "$CHROME_BIN"
+      - name: Token sync, contrast, responsive, keyboard, form, visual
+        run: node tests/run.mjs

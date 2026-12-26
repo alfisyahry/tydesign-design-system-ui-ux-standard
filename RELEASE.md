@@ -26,3 +26,21 @@ repository is created by the account owner.
 4. Later releases: bump the version in `DESIGN.md` frontmatter and
    `CHANGELOG.md` together, record decision changes as new ADRs, and push
    through the same account.
+
+## Current release: 3.2.2
+
+Pinned visual environment including the OS, visible focus ring, and pagination focus. Before pushing a release:
+
+1. `node tools/tokens.mjs` — regenerate gallery tokens from DESIGN.md.
+2. `node tests/run.mjs` — all 64 checks pass in the pinned
+   environment (ubuntu-24.04 + Chromium 160.0.8195.19 + bundled font);
+   visual checks skip with a shown diff on any other OS or browser,
+   including Windows.
+3. `node tools/screenshots.mjs` — regenerate `assets/` from the gallery,
+   then view every screenshot one by one.
+4. Update visual baselines only deliberately, in the pinned
+   environment, after viewing screenshots:
+   `node tests/run.mjs --update-baselines`. Never let CI or a
+   different OS/browser rewrite baselines.
+5. Bump the version in `DESIGN.md`, `CHANGELOG.md`, README badge, and
+   `skills/tydesign/skill.yaml` description together.

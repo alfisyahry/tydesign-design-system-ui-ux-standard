@@ -1,6 +1,6 @@
 ---
 name: TyDesign
-version: 3.0.0
+version: 3.2.2
 description: Standar desain umum yang lengkap dan detail untuk aplikasi apa pun. Terang, putih/abu, satu aksen yang bisa diganti per produk, tidak semak, terasa native di tiap perangkat.
 colors:
   # Satu aksen. Ganti nilai accent dan turunannya per produk; struktur tidak berubah.
@@ -9,6 +9,9 @@ colors:
   accent-active: "#1E40AF"
   accent-soft: "#EFF6FF"
   accent-border: "#BFDBFE"
+  # Cincin fokus keyboard: minimal 3:1 terhadap latar (WCAG non-text).
+  # accent-border terlalu pucat untuk ini (1,42:1 di putih).
+  focus-ring: "#2563EB"
   on-accent: "#FFFFFF"
   # Netral terang
   background: "#F8FAFC"
@@ -23,12 +26,16 @@ colors:
   # Status. Warna status tidak pernah jadi aksen dekoratif.
   success: "#16A34A"
   success-soft: "#F0FDF4"
+  success-text: "#15803D"
   warning: "#D97706"
   warning-soft: "#FFFBEB"
+  warning-text: "#B45309"
   danger: "#DC2626"
   danger-soft: "#FEF2F2"
+  danger-text: "#B91C1C"
   info: "#0284C7"
   info-soft: "#F0F9FF"
+  info-text: "#0369A1"
   # Gelap (bila produk memakai tema gelap; aksen tetap satu)
   dark-background: "#0B1220"
   dark-surface: "#111827"
@@ -123,6 +130,19 @@ berikutnya tidak mulai dari nol dan tidak beda-beda sendiri.
 Cara membaca: tiap aturan penting ada contoh penggunaannya. Contoh memakai
 situasi umum, bukan nama aplikasi tertentu. Kalau keadaan nyata tidak cocok
 dengan ambang di sini, ikuti prinsipnya, bukan angkanya membabi buta.
+
+Tingkat aturan ditandai di aturan penting:
+
+- **[WAJIB]** tidak boleh dilanggar tanpa keputusan tercatat (ADR). Biasanya
+  soal aksesibilitas, keamanan, data tidak hilang, dan kejujuran tampilan.
+- **[BAWAAN]** pilihan awal yang dipakai bila tidak ada alasan khusus.
+  Boleh diganti dengan alasan yang jelas untuk jenis aplikasi itu (bab 31).
+- **[PENGECUALIAN]** keadaan di mana aturan bawaan memang tidak berlaku,
+  beserta penggantinya. Pengecualian tidak meluas ke keadaan lain.
+
+Aturan tanpa tanda dibaca sebagai bawaan. Aturan penting juga disertai
+contoh **Benar**, contoh **Salah**, dan **Cara uji** supaya banyak agent
+memakai standar ini dengan hasil yang sama.
 
 ## 1. Prinsip inti
 
@@ -232,6 +252,19 @@ penuh, tabel 7 kolom, panel saring di kanan.
   maksimal 640px.
 - Zoom tampilan 80–125 persen didukung untuk aplikasi padat data. Huruf
   diperbesar 200 persen tidak memotong isi.
+- **[WAJIB] Breakpoint saja tidak menentukan perangkat.** Lebar hanya
+  tebakan awal; perilaku nyata yang menentukan. Wajib diuji dan tetap
+  bisa dipakai: HP miring (tinggi pendek, sheet dan dialog tidak terpotong
+  kaki, aksi utama tetap terlihat), layar kecil 320px, tablet dengan
+  keyboard fisik (fokus, jalan pintas, dan target tetap masuk akal),
+  zoom 400% (isi mengalir satu kolom, tanpa gulir mendatar untuk membaca),
+  dan layar saat keyboard virtual terbuka (bab 35). Sentuh dan mouse bisa
+  hidup bersama; hover tidak pernah satu-satunya jalan.
+- Benar: HP miring membuka sheet, kaki tombol simpan tetap terlihat.
+  Salah: layout dipilih dari nama perangkat, tablet berkibor diperlakukan
+  HP murni dan fokus keyboard hilang.
+- Cara uji: putar HP, kecilkan jendela ke 320px, zoom 400%, buka keyboard
+  virtual di form, dan selesaikan pekerjaan utama di tiap keadaan.
 
 ## 3. Warna dan tema
 
@@ -250,8 +283,16 @@ penuh, tabel 7 kolom, panel saring di kanan.
 - Warna status hanya untuk status: `success` berhasil/selesai, `warning`
   perlu perhatian, `danger` salah/bahaya/lewat batas, `info` keterangan.
   Status tidak disampaikan warna saja; selalu ada teks atau ikon.
-- Latar lembut status untuk chip, banner, field salah. Teks di atasnya
-  memakai warna status yang gelap cukup.
+- Latar lembut status untuk chip, banner, field salah. **[WAJIB]** Teks
+  status memakai token teks khusus `success-text`, `warning-text`,
+  `danger-text`, `info-text`, bukan warna status mentahnya. Warna mentah
+  hanya untuk ikon besar, garis, dan bidang. Alasannya terukur: hijau
+  mentah terhadap putih hanya 3,30:1, kuning 3,19:1, biru info 4,10:1,
+  semuanya di bawah 4,5:1 untuk teks normal. Token teksnya lulus:
+  `success-text` #15803D = 5,02:1 di putih dan 4,79:1 di `success-soft`;
+  `warning-text` #B45309 = 5,02:1 dan 4,84:1 di `warning-soft`;
+  `info-text` #0369A1 = 5,93:1 dan 5,57:1 di `info-soft`;
+  `danger-text` #B91C1C = 6,47:1 dan 5,91:1 di `danger-soft`.
 - Warna mengikuti brand produk sendiri. Tata letak referensi boleh
   diadopsi, warnanya tetap warna sendiri; tidak ada warna tiba-tiba dari
   referensi. Turunan hanya dari aksen itu, jangan campur warna lain yang
@@ -281,6 +322,12 @@ berwarna aksen masing-masing, status tetap hijau/kuning/merah yang sama.
   punya teks, ikon, atau pola pendamping. Merah-hijau saja dilarang.
 - Mode gelap bukan inversi warna mentah: token semantik per tema, permukaan
   dan border tetap terpisah jelas, scrim diukur terhadap latar nyata.
+- Benar: chip "Berhasil" teks `success-text` di `success-soft` (4,79:1).
+  Salah: teks hijau mentah #16A34A di putih (3,30:1) terlihat segar tapi
+  tidak terbaca sebagian pengguna.
+- Cara uji: hitung kontras tiap pasangan teks/latar dengan rumus WCAG,
+  bukan mata; pasangan di bawah 4,5:1 untuk teks normal gagal, teks besar
+  dan ikon bermakna di bawah 3:1 gagal.
 - Blur hanya penanda lapisan yang tertutup di belakangnya, bukan dekorasi.
 
 ## 4. Tipografi, teks, dan bahasa
@@ -663,11 +710,19 @@ pagination 25 per halaman, cari dengan jeda 300ms, total dari server.
   otomatis, foto, atau AI; koreksi pengguna yang menang.
 - Banyak item sekaligus disimpan sekali: baris per item dalam satu form,
   bukan mengulang form yang sama berkali-kali.
-- Keadaan field dari warna border: **terisi border aksen tebal 2px, kosong
-  border biasa, salah border merah tebal dengan latar merah lembut dan
-  label merah.** Validator warna saja di layar; pesan error tetap ada untuk
-  pembaca layar, fokus pindah ke field salah pertama, dan ringkasan error
-  tidak dobel dengan tanda di field.
+- **[WAJIB]** Keadaan field dari warna border **ditambah tanda bukan
+  warna**: terisi border aksen tebal 2px, kosong border biasa, salah
+  border merah tebal dengan latar merah lembut, label merah, **ikon
+  peringatan, dan pesan singkat di bawah field yang menjelaskan
+  kesalahannya** ("Jumlah harus lebih dari 0", bukan "Tidak valid").
+  Warna saja bertentangan dengan aksesibilitas: pengguna buta warna dan
+  layar silau tidak melihat bedanya. Pesan yang sama dibacakan pembaca
+  layar dan terhubung ke field-nya; fokus pindah ke field salah pertama;
+  ringkasan error tidak dobel dengan tanda di field.
+- Benar: border merah + ikon + "Tanggal selesai sebelum tanggal mulai".
+  Salah: border merah saja, pengguna menebak salahnya di mana.
+- Cara uji: tampilkan form salah dalam skala abu; kesalahan dan sebabnya
+  harus tetap ketahuan tanpa warna.
 - Validasi saat field ditinggalkan dan saat simpan, bukan meneriaki saat
   masih mengetik. Simpan gagal tidak menghilangkan isian.
 - Kotak teks besar selebar layar, membesar mengikuti isi, gampang diketik.
@@ -707,8 +762,8 @@ wizard 4 langkah.
 - Tanda wajib cukup bintang saja, tanpa tulisan "(wajib)" yang mendobel.
   Bantuan kolom hanya bila formatnya tidak jelas dari label, dan diganti
   pesan error saat salah, bukan menumpuk dua baris.
-- Validator warna tetap, ditambah pesan error singkat di bawah kolom hanya
-  saat salah, supaya warna bukan satu-satunya penanda.
+- Validator warna tetap, ditambah ikon dan pesan error singkat di bawah
+  kolom hanya saat salah, supaya warna bukan satu-satunya penanda.
 
 ## 13. Pilihan input: select, combo, radio, toggle, dan kawan-kawan
 
@@ -1031,10 +1086,21 @@ FAB; aksinya tombol besar di kaki layar.
 
 ## 19. Scroll dan collapse
 
-- **Scrollbar disembunyikan di semua tempat**: halaman, tabel, baris chip,
-  modal, sheet, sidebar, isi kartu, panel kode. Menggulir roda, sentuh,
-  dan papan ketik tetap jalan; fokus tetap terlihat; posisi gulir bisa
-  ditebak dari kepala menempel dan tepi memudar.
+- **[BAWAAN]** Scrollbar disembunyikan di daerah yang gulirnya jelas:
+  halaman, baris chip, modal, sheet, sidebar, isi kartu. Menggulir roda,
+  sentuh, dan papan ketik tetap jalan; fokus tetap terlihat; posisi gulir
+  bisa ditebak dari kepala menempel dan tepi memudar.
+- **[WAJIB] Scrollbar tidak mutlak disembunyikan.** Daerah gulir yang sulit
+  ditemukan wajib punya indikator yang terlihat: tabel lebar yang menggulir
+  menyamping, panel kode/log panjang, dan daerah gulir dalam yang tidak
+  jelas batasnya memakai scrollbar tipis yang terlihat, atau indikator
+  posisi plus tepi memudar dan bayangan yang menunjukkan masih ada isi.
+  Pengguna tidak boleh menebak ada kolom tersembunyi di kanan.
+- Benar: tabel 12 kolom punya scrollbar mendatar tipis dan kolom pertama
+  menempel. Salah: tabel terpotong rapi tanpa tanda, kolom status di kanan
+  tidak pernah ketahuan.
+- Cara uji: pengguna baru harus bisa menjawab "masih ada isi di kanan/bawah?"
+  tanpa mencoba menggulir dulu.
 - Kontrol penting menempel: sticky header (bab 6), kepala tabel, kaki sheet,
   bilah aksi massal. Yang tidak penting menyembunyi saat menggulir.
   Pencarian menyusut jadi ikon. Kepala menyusut memakai ambang dua arah
@@ -1118,8 +1184,41 @@ FAB; aksinya tombol besar di kaki layar.
   bermakna berteks alternatif, gambar hias ditandai hias.
 - Huruf 200 persen dan zoom 80–125 persen tidak memotong atau menumpuk isi.
 
+### WCAG 2.2 AA sebagai lantai
+
+- **[WAJIB]** Patokan minimumnya WCAG 2.2 tingkat AA
+  (https://www.w3.org/TR/WCAG22/): kontras teks 4,5:1 (teks besar 3:1),
+  semua fungsi bisa dioperasikan keyboard tanpa jebakan fokus, fokus
+  terlihat dan tidak tertutup sticky header, target minimal 24x24px
+  (standar ini memakai 44px untuk sentuh), dan tidak ada isi yang hanya
+  disampaikan warna, posisi, atau bentuk saja.
+- **[WAJIB] Buta warna dirancang, bukan ditambal.** Status, grafik, dan
+  validasi selalu berpasangan teks/ikon/pola; pasangan merah-hijau tidak
+  pernah jadi satu-satunya pembeda. Uji tampilan dalam simulasi
+  deuteranopia dan skala abu sebelum kirim.
+- **[WAJIB] Reflow 320px.** Pada lebar 320px CSS (setara zoom 400% di
+  layar 1280px) isi mengalir satu kolom tanpa gulir mendatar untuk
+  membaca dan tanpa isi hilang/tertumpuk. Pengecualian hanya isi yang
+  memang dua dimensi: tabel data, peta, kanvas editor, grafik lebar;
+  itu pun kepala dan kontrolnya tetap terjangkau.
+- **[WAJIB] Keyboard penuh.** Urutan tab sama urutan baca, jalan pintas
+  tidak menabrak pembaca layar, dialog memerangkap dan mengembalikan
+  fokus, Esc dan kembali berperilaku wajar, seret selalu punya alternatif
+  tombol/keyboard, dan tidak ada fungsi yang hanya muncul saat hover.
+- Benar: seluruh alur simpan selesai hanya dengan keyboard, fokus selalu
+  terlihat. Salah: tombol aksi hanya muncul saat hover dan tidak bisa
+  dicapai Tab.
+- Cara uji: cabut mouse, selesaikan pekerjaan utama dengan keyboard;
+  kecilkan ke 320px; simulasi buta warna; periksa kontras dengan angka.
+
 ### Aksesibilitas yang terukur
 
+- **[WAJIB] Cincin fokus terlihat.** Warna cincin fokus minimal 3:1
+  terhadap latar di sekitarnya (token `focus-ring`, bukan warna border
+  lembut yang pucat), tebal minimal 2px dengan offset. Sesudah tindakan
+  yang mengganti isi di tempat, misalnya pindah halaman pagination,
+  fokus keyboard dipertahankan pada kontrol aktifnya, tidak hilang ke
+  awal halaman.
 - Urutan fokus sama dengan urutan visual. Tautan lewati ke isi utama ada di
   halaman panjang. Hierarki judul berurutan, tidak melompat tingkat.
 - Seret (drag) selalu punya alternatif tombol atau keyboard. Gestur khusus
@@ -1241,16 +1340,29 @@ sebagian besar cacat lahir dari proses, bukan komponen.
   saat menyederhanakan, jangan ikut hilang.
 - **Keputusan berubah dicatat** sebagai ADR baru yang menggantikan lama;
   ADR lama tidak dihapus atau ditimpa diam-diam, indeksnya mutakhir.
-- **QA 10 putaran sungguhan sebelum dikirim.** Screenshot desktop dan HP
-  dilihat satu per satu tiap putaran, temuan diperbaiki lalu diperiksa lagi.
-  Ukuran cek: HP 360, 390, 430, tablet 768 dan 1024, desktop 1440, zoom
-  80, 90, 100, dan 125 persen, modal juga HP pendek dan miring. Klik alur
-  nyata, bukan hanya screenshot, angka overflow, atau test lulus.
+- **[WAJIB] QA lulus berdasarkan kriteria, bukan jumlah putaran.** Putaran
+  pemeriksaan diulang sampai kriteria kelulusan di bawah terpenuhi semua:
+  tidak harus sepuluh kali kalau sudah lulus lebih dulu, dan tidak boleh
+  berhenti di putaran ke berapa pun kalau masih ada yang gagal. Tiap
+  putaran: screenshot desktop dan HP dilihat satu per satu, temuan
+  diperbaiki, lalu diperiksa lagi. Ukuran cek: HP 320, 360, 390, 430,
+  tablet 768 dan 1024, desktop 1440, zoom 80, 90, 100, 125, dan 400
+  persen, modal juga HP pendek dan miring, keyboard virtual terbuka.
+  Klik alur nyata, bukan hanya screenshot, angka overflow, atau test lulus.
+- **Kriteria kelulusan QA** (semua harus ya): pekerjaan utama selesai di HP
+  dan desktop tanpa jalan buntu; tidak ada temuan semak/duplikat/label
+  mentah/lubang kosong pada sapuan terakhir; keadaan kosong, loading,
+  error, offline, sesi habis, dan konflik data tampil benar; keyboard
+  saja bisa menyelesaikan alur utama dan fokus terlihat; kontras pasangan
+  teks lulus angka; reflow 320px tanpa gulir mendatar untuk membaca;
+  tidak ada regresi dari tampilan yang sudah disetujui; batas yang belum
+  terbukti di perangkat asli dinyatakan polos. Satu saja tidak, QA belum
+  lulus dan putaran lanjut.
 - **Sapu sebelum kirim:** semak, subteks, label duplikat, judul dobel,
   statistik dobel, fungsi dobel, tombol dobel, pencarian dobel, filter
   dobel, menu dobel, tab dalam tab, kartu dalam kartu, label mentah, lubang
   kosong, tab offside, tombol terpotong, panah keluar kartu, angka tidak
-  konsisten, sticky header jalan dan smooth, scrollbar tidak terlihat,
+  konsisten, sticky header jalan dan smooth, indikator gulir jelas di daerah yang sulit ditemukan,
   collapse ada, regresi referensi lama. Jangan klaim revisi selesai sebelum
   menyapu seluruh artefak, termasuk caption, footer, dan lampiran.
 - **Hasil dikirim sebagai PDF** yang bisa langsung dilihat, hanya bagian
@@ -1267,6 +1379,45 @@ sebagian besar cacat lahir dari proses, bukan komponen.
 - **Audit berkala** memberi saran saja tanpa mengubah kode sampai
   diperintah, lalu saran sebelumnya diaudit lagi berulang, hasil akhirnya
   PDF.
+
+### Galeri interaktif dan pengujian otomatis [BAWAAN]
+
+Standar ini disertai galeri komponen yang benar-benar bisa dicoba
+(`examples/index.html`), bukan mockup: input form asli dengan validasi
+berpesan, pilihan input bekerja, tabel dan pagination bisa diklik,
+sticky header, collapse, sheet, dialog, toast, keadaan kosong/loading,
+dan splash. Token galeri dihasilkan dari frontmatter dokumen ini
+(`tools/tokens.mjs`), satu sumber, dan pengujian gagal bila galeri
+menyimpang dari token.
+
+Pengujian otomatis (`node tests/run.mjs`) memeriksa hal yang bisa
+diukur: sinkron token, kontras teks minimal 4,5:1 dan cincin fokus minimal 3:1, tidak ada luapan
+menyamping di lebar 320/390/768/1024/1440, navigasi keyboard dan fokus
+terlihat, fokus terkurung di sheet dan dialog dan kembali ke tombol
+pembuka sesudah Esc, pesan kesalahan form dan label terhubung,
+pagination dan saringan bekerja dan fokus keyboard tetap di tombol
+halaman aktif sesudah pindah halaman, angka kartu statistik sama dengan
+jumlah daftar saringannya (dihitung dari data yang sama, tidak pernah
+diketik tangan), HP menampilkan daftar judul-meta-status bukan tabel
+berkolom tersembunyi, serta visual regression desktop dan HP terhadap
+acuan dengan toleransi 1,5% piksel.
+
+Visual regression dipatok supaya stabil lintas mesin: satu lingkungan
+utuh, bukan hanya versi browser. Lingkungan sahnya adalah OS runner CI
+yang dipatok persis (`ubuntu-24.04`, lihat `PINNED_OS` di
+`tests/run.mjs`), Chromium versi tertentu (`PINNED_CHROMIUM`, dipasang
+persis di CI), dan font galeri terbundle (`examples/fonts/`, subset
+Noto Sans), bukan font yang kebetulan terpasang di mesin. Acuan dibuat
+di lingkungan yang sama dengan CI itu, dan lingkungannya dicatat di
+`tests/baselines/ENVIRONMENT.md`. Di OS atau browser lain, misalnya
+Windows dengan Edge, hasil visual dilaporkan terlewat beserta
+selisihnya, bukan lulus diam-diam dan bukan gagal, karena renderer dan
+rasterisasi fontnya memang berbeda antar OS. Acuan visual tidak pernah
+dibuat atau diperbarui otomatis dan tidak pernah ditulis CI;
+memperbaruinya perintah manual eksplisit
+(`node tests/run.mjs --update-baselines`) hanya di lingkungan terpatok
+itu, sesudah screenshot dilihat satu per satu. Agent yang mengubah
+standar atau galeri wajib menjalankan pengujian ini.
 
 ## 25. Bahasa antarmuka manusia
 
@@ -1348,8 +1499,8 @@ Aturan mainnya:
 - Nama token berpola kategori-item-varian-keadaan. Komponen tidak menulis
   hex, px acak, atau bayangan sendiri di luar token.
 - Prioritas keadaan komponen: disabled di atas loading, di atas active,
-  di atas focus, di atas hover, di atas default. Ring fokus 2px dengan
-  offset 2px. Transisi warna sekitar 150ms, gerak dan bayangan 200ms.
+  di atas focus, di atas hover, di atas default. Ring fokus memakai token
+  `focus-ring` (minimal 3:1 terhadap latar), 2px dengan offset 2px. Transisi warna sekitar 150ms, gerak dan bayangan 200ms.
 - Tema gelap cukup mengganti token semantik. Satu tempat pengaturan tema,
   tidak ada saklar dobel, pilihan diingat.
 - Token diekspor ke format baku (CSS variables atau DTCG) dari satu sumber.
@@ -1474,7 +1625,302 @@ atau proof, bukan mockup gambar. Mockup hanya bahan memilih arah, bukan
 bukti ukuran, bahan, atau keterbacaan. Berkas produksi vektor dengan bleed
 dan profil warna cetak disimpan terpisah dari pratinjau.
 
-## 31. Lakukan dan Jangan
+## 31. Jenis aplikasi: standar sama, bentuk tidak dipaksakan
+
+**[WAJIB]** Tentukan jenis aplikasi sebelum memilih layout. Standar ini
+mengatur keputusan, bukan memaksa semua aplikasi jadi dashboard.
+
+| Jenis | Bentuk bawaan | Yang tidak dipaksakan |
+|---|---|---|
+| Operator/dashboard | Sidebar atau navigasi bawah, daftar, kartu statistik, sticky header | Hero besar, teks pemasaran |
+| Landing page | Alur baca tegak, satu tindakan utama, bukti, harga/FAQ bila perlu | Sidebar, tabel kerja, kartu statistik operator |
+| Editor | Kanvas/dokumen di tengah, panel alat bisa dilipat, simpan otomatis | Kartu statistik, pagination daftar |
+| Analitik | Saringan menempel, grafik dan tabel saling menyaring, rentang waktu jelas | Navigasi bawah lima menu bila alatnya desktop |
+| Publik/layanan | Cari atau tindakan utama di depan, bahasa paling sederhana, tanpa login bila bisa | Menu internal, istilah pegawai |
+| Transaksi | Langkah pendek, ringkasan, konfirmasi, bukti hasil | Dashboard penuh sebelum transaksi selesai |
+| Media/bacaan | Isi di tengah maks 720px, kontrol mundur saat membaca | Panel kerja permanen |
+
+- **[BAWAAN]** Aturan komponen berlaku lintas jenis; aturan layout hanya
+  berlaku pada jenis yang disebut. **[PENGECUALIAN]** Aplikasi campuran
+  memakai bentuk per wilayah: wilayah operator ikut dashboard, wilayah
+  publik ikut publik, jangan dicampur dalam satu layar.
+- Benar: editor dokumen membuka kanvas dan panel gaya; tidak ada kartu
+  statistik. Salah: editor dipaksa punya sidebar dashboard, empat kartu
+  angka, dan tabel riwayat di layar utama.
+- Cara uji: sebutkan jenis aplikasi dan pekerjaan utama dalam satu kalimat;
+  elemen layar pertama yang tidak mendukung pekerjaan itu harus bisa
+  dijelaskan atau dibuang.
+
+## 32. Keamanan UX: login, sesi, hak akses, privasi
+
+Keamanan yang tidak terlihat pengguna bukan alasan membuat pengguna bingung.
+Pengguna harus selalu tahu ia masuk sebagai siapa, boleh apa, dan kenapa
+sesuatu tidak bisa dilakukan.
+
+- **[WAJIB] Login sederhana dan jujur.** Satu pintu masuk utama; SSO tampil
+  sebagai tombol jelas dengan nama penyedianya, bukan form kedua yang
+  membingungkan. Kata sandi bisa ditempel, pengelola kata sandi didukung,
+  tombol lihat kata sandi ada. Pesan gagal tidak membocorkan apakah akun
+  ada: "Email atau kata sandi tidak cocok", bukan "email tidak terdaftar".
+- **[WAJIB] MFA tidak menghukum.** Kode bisa ditempel utuh, kotak kode
+  berpindah sendiri, kirim ulang ada jeda dan hitungan mundur, pilihan
+  cadangan (aplikasi autentikator, kode pemulihan) jelas. Jangan memaksa
+  MFA ulang untuk tindakan biasa dalam sesi yang baru diverifikasi;
+  minta lagi hanya untuk tindakan sensitif (ganti kata sandi, ubah hak
+  akses, ekspor data besar).
+- **[WAJIB] Sesi habis tidak menghilangkan pekerjaan.** Peringatkan sebelum
+  habis bila bisa; saat habis, tampilkan dialog masuk lagi di tempat,
+  isian dan posisi tetap. Sesudah masuk lagi, kembali ke layar dan isian
+  yang sama. Jangan melempar ke beranda dengan form kosong.
+- **[WAJIB] Hak akses terlihat dari perilaku, bukan dari error.** Menu dan
+  tombol yang tidak boleh dipakai pengguna tidak ditampilkan, kecuali
+  pengguna perlu tahu fitur itu ada: tampil nonaktif dengan alasan singkat
+  dan jalan meminta akses. Klik yang selalu berakhir "tidak berhak" adalah
+  cacat. Sembunyikan di tampilan tidak menggantikan pemeriksaan di server.
+- **[WAJIB] Privasi di permukaan.** Data sensitif (nomor identitas, telepon,
+  alamat, tautan rahasia) ditampilkan seperlunya, disamarkan sebagian bila
+  hanya untuk dikenali, dan tidak masuk toast, judul halaman, URL, atau
+  kabar salin. Tombol salin hanya mengabari "Tautan disalin", tidak
+  menampilkan tautannya. Ekspor dan unduhan data orang lain dicatat dan
+  alasannya jelas.
+- **[BAWAAN]** Tampilkan nama dan peran pengguna yang login di menu akun,
+  dengan jalan keluar yang jelas. Perangkat/sesi aktif bisa dilihat dan
+  dikeluarkan dari pengaturan keamanan.
+- **[PENGECUALIAN]** Halaman publik tanpa login tidak boleh meminta data
+  pribadi hanya untuk melihat informasi umum.
+- Benar: sesi habis saat mengisi form panjang, dialog masuk lagi muncul,
+  isian utuh, simpan lanjut. Salah: simpan gagal "401", halaman pindah ke
+  login, isian hilang.
+- Cara uji: buat sesi kedaluwarsa di tengah form; masuk dengan peran
+  terbatas dan sapu semua menu/tombol; salin tautan rahasia dan periksa
+  toast serta URL tidak membocorkannya.
+
+## 33. Transaksi data: gagal, bentrok, ganda, urungkan
+
+Bab ini mengatur apa yang pengguna lihat ketika data berubah di dunia
+nyata, bukan hanya rupa tombol Simpan.
+
+- **[WAJIB] Simpan gagal: isian utuh, sebab jelas, jalan keluar ada.**
+  Bedakan gagal jaringan, gagal validasi, dan gagal hak akses. Tampilkan
+  pesan di dekat tindakan, tombol coba lagi, dan jangan menandai berhasil
+  sebelum server mengiyakan. Perubahan optimistis yang gagal harus kembali
+  ke keadaan semula dan dikabari, bukan diam-diam beda dari server.
+- **[WAJIB] Cegah transaksi ganda.** Tombol kirim nonaktif selama proses
+  dengan penanda berjalan; ketuk dua kali, Enter berulang, dan kirim ulang
+  sesudah jaringan putus tidak membuat dua catatan. Setiap transaksi punya
+  penanda unik dari klien supaya pengiriman ulang dikenali server sebagai
+  transaksi yang sama. Hasil akhir menampilkan bukti: nomor, waktu, ringkasan.
+- **[WAJIB] Konflik edit ditampilkan sebagai perbandingan, bukan ditimpa
+  diam-diam.** Contoh: dua pegawai membuka barang yang sama; pegawai A
+  mengubah lokasi dan menyimpan; pegawai B, yang masih melihat data lama,
+  mengubah jumlah lalu menyimpan. Yang B lihat bukan "berhasil" palsu dan
+  bukan error mentah, melainkan layar bentrok: field yang bentrok saja,
+  tiga kolom terbaca manusia — nilai awal, nilai terbaru dari A (dengan nama
+  dan waktu), nilai B — lalu pilihan per field atau sekaligus: pakai
+  terbaru, pakai punyaku, atau gabung bila fieldnya beda. Field yang tidak
+  bentrok tetap tersimpan. Sesudah memilih, tampilkan hasil akhir dan siapa
+  mengubah apa di riwayat.
+- **[BAWAAN]** Cegah bentrok sebelum terjadi bila murah: tampilkan "sedang
+  diedit [nama]" pada data yang dibuka orang lain, muat ulang data saat
+  form dibuka lama, dan kunci hanya untuk pekerjaan yang memang tidak boleh
+  bersamaan, dengan alasan dan batas waktu kunci yang terlihat.
+- **[WAJIB] Urungkan untuk yang bisa diurungkan.** Hapus, pindah status, dan
+  ubah massal memberi toast dengan tombol Urungkan selama beberapa detik,
+  atau tempat sampah/arsip yang bisa dipulihkan. Konfirmasi hanya untuk
+  yang benar-benar tidak bisa kembali, dan tombolnya mengulang kata
+  kerjanya: "Hapus permanen", bukan "Ya".
+- **[BAWAAN]** Setiap perubahan penting masuk riwayat: siapa, kapan, field
+  apa, dari nilai apa ke nilai apa. Riwayat terbaca manusia, bukan kode.
+- **[PENGECUALIAN]** Transaksi keuangan/terkunci periode tidak diurungkan
+  dari tampilan; jalan keluarnya transaksi pembalik yang tercatat.
+- Benar: B melihat perbandingan lokasi dan jumlah, memilih, riwayat
+  mencatat keduanya. Salah: simpanan B menimpa lokasi A tanpa kabar, atau
+  B ditolak "data sudah berubah" dan harus mengisi ulang dari nol.
+- Cara uji: dua sesi mengedit data sama bersamaan; putus jaringan saat
+  simpan lalu sambung lagi; ketuk kirim dua kali; hapus lalu urungkan.
+
+## 34. Import dan ekspor
+
+- **[WAJIB] Import selalu pratinjau dulu.** Unggah berkas, tampilkan pemetaan
+  kolom, beberapa baris contoh hasil bacaan, jumlah baris, dan masalah yang
+  ditemukan, sebelum apa pun masuk. Pengguna bisa membatalkan tanpa sisa.
+- **[WAJIB] Duplikat dideteksi dan diputuskan pengguna.** Tampilkan baris
+  yang mirip/sama dengan data ada, pilihan per kelompok: lewati, timpa,
+  atau buat baru. Jangan diam-diam menggandakan atau menimpa.
+- **[WAJIB] Hasil sebagian dilaporkan apa adanya.** "128 masuk, 7 gagal"
+  dengan daftar gagal per baris dan sebabnya dalam bahasa manusia, bisa
+  diunduh sebagai laporan untuk diperbaiki lalu diimpor ulang. Baris yang
+  benar tidak ikut gagal karena baris lain salah, kecuali import memang
+  harus utuh dan itu dinyatakan sebelum mulai.
+- **[BAWAAN]** Sediakan templat berkas dan contoh isi. Batas ukuran dan
+  jumlah baris dinyatakan sebelum unggah, bukan sesudah gagal. Import besar
+  berjalan di latar dengan progres dan kabar selesai; pengguna boleh pergi.
+- **[WAJIB] Ekspor menghormati saringan dan hak akses yang terlihat.**
+  Ekspor mengekspor yang sedang disaring, menyebut jumlah dan rentangnya
+  sebelum unduh, format tanggal/angka terbaca di spreadsheet, dan tidak
+  terpotong diam-diam: bila ada batas, nyatakan dan beri jalan membagi.
+- **[PENGECUALIAN]** Ekspor data sensitif boleh meminta verifikasi ulang dan
+  dicatat; alasannya ditampilkan, bukan ditolak tanpa kata.
+- Benar: pratinjau menunjukkan 3 duplikat dan 2 baris salah, pengguna
+  memilih lewati duplikat, 128 masuk, laporan 2 gagal diunduh. Salah:
+  unggah langsung masuk, duplikat mengganda, gagal hanya "import gagal".
+- Cara uji: berkas berisi duplikat, baris salah, kolom tertukar, dan baris
+  melebihi batas; ekspor dengan saringan aktif dan hitung hasilnya.
+
+## 35. Interaksi perangkat nyata: keyboard, safe area, kamera, printer
+
+- **[WAJIB] Keyboard virtual tidak menutupi yang diketik.** Field aktif dan
+  tombol simpan tetap terlihat saat keyboard HP terbuka; layar menggulir
+  secukupnya, sheet menyusut atau naik, bukan tertutup separuh. Jenis
+  keyboard mengikuti isi: angka untuk angka, email untuk email, telepon
+  untuk telepon. Tombol berikutnya/selesai berpindah field dengan urutan
+  masuk akal.
+- **[WAJIB] Safe area dihormati.** Isi dan tombol tidak masuk takik, lubang
+  kamera, atau garis gestur bawah; bantalan memakai safe-area perangkat.
+  Navigasi bawah dan kaki sheet duduk di atas garis gestur, bukan di
+  bawahnya.
+- **[WAJIB] Izin diminta pada saatnya, dengan alasan.** Kamera, lokasi, dan
+  notifikasi diminta saat fitur dipakai, didahului satu kalimat kenapa.
+  Ditolak bukan jalan buntu: tampilkan cara mengaktifkan di pengaturan dan
+  alternatif manual yang tetap bisa menyelesaikan pekerjaan.
+- **[WAJIB] QR/kamera punya jalan manual.** Pindai berhasil memberi umpan
+  balik bunyi/getar/tanda dan langsung lanjut; kamera tertutup sendiri
+  sesudah jepret/pindai berhasil supaya pengguna tahu sudah tertangkap.
+  Gagal pindai, kamera ditolak, atau label rusak: ketik kode atau unggah
+  foto sebagai pengganti, hasil akhirnya sama.
+- **[WAJIB] Printer tidak menggantung pekerjaan.** Keadaan printer
+  (tersambung, mencetak, gagal, kertas habis) terlihat; gagal cetak
+  menawarkan coba lagi, ganti ukuran, unduh PDF, atau catat manual.
+  Pekerjaan utama tidak dianggap gagal hanya karena label gagal tercetak.
+- **[BAWAAN]** Getaran pendek untuk berhasil/gagal pindai dan transaksi,
+  bisa dimatikan, tidak untuk setiap ketukan.
+- **[PENGECUALIAN]** Perangkat khusus (pemindai genggam, timbangan) boleh
+  punya alur sendiri, tapi hasil dan riwayatnya masuk pola yang sama.
+- Benar: izin kamera ditolak, layar menawarkan ketik kode dan pekerjaan
+  selesai. Salah: layar hitam "izin ditolak" tanpa jalan lain.
+- Cara uji: buka form di HP kecil dengan keyboard terbuka; tolak izin
+  kamera; matikan printer di tengah cetak; putar HP saat sheet terbuka.
+
+## 36. Performa terukur
+
+Performa adalah bagian desain: layar lambat terasa rusak walau rupanya bagus.
+
+- **[WAJIB] Target Core Web Vitals pada persentil ke-75 pengguna nyata:**
+  LCP (isi utama tampil) ≤2,5 detik, INP (respons ketukan) ≤200ms,
+  CLS (isi melompat) ≤0,1. Diukur di perangkat dan jaringan pengguna
+  sebenarnya, bukan hanya laptop pembuat. Rujukan: web.dev/articles/vitals.
+- **[WAJIB] Jaringan lambat dan perangkat kelas bawah adalah keadaan
+  normal yang dirancang.** Uji dengan jaringan 4G lambat dan HP kelas bawah:
+  isi utama tampil dulu, gambar dan bagian bawah menyusul, skeleton sesuai
+  bentuk isi, tidak ada layar putih menunggu semuanya.
+- **[BAWAAN]** Anggaran praktis: JavaScript awal sekecil mungkin untuk
+  halaman publik; gambar format modern ukuran sesuai tampil dan ruangnya
+  dicadangkan; daftar panjang pagination/server-side bab 10; pencarian
+  jeda 300ms; umpan balik ketukan terasa di bawah 100ms walau hasil server
+  belum datang.
+- **[WAJIB]** Tidak ada lompatan isi: tempat gambar, iklan, banner, dan
+  font dicadangkan; banner yang datang terlambat tidak mendorong tombol
+  yang sedang mau diketuk.
+- **[PENGECUALIAN]** Editor dan analitik berat boleh memuat alatnya bertahap,
+  tapi kerangka dan isi utama tetap tampil dalam target, dengan progres
+  yang jujur.
+- Benar: di 4G lambat judul dan daftar tampil, gambar menyusul tanpa
+  menggeser tombol. Salah: layar putih 4 detik lalu semua muncul dan
+  tombol berpindah saat mau diketuk.
+- Cara uji: ukur LCP/INP/CLS persentil 75; uji manual jaringan dilambatkan
+  dan CPU diperlambat; catat angka sebelum/sesudah perubahan besar.
+
+## 37. Pola halaman
+
+Pola yang sama untuk halaman yang sama, supaya pengguna dan agent tidak
+menebak ulang.
+
+- **Login [WAJIB]:** satu kartu tengah, logo, email, kata sandi dengan
+  tombol lihat, tombol masuk utama, SSO bila ada, lupa kata sandi, pesan
+  gagal manusia. Tanpa menu, tanpa statistik, tanpa subteks pemasaran.
+- **Dashboard [BAWAAN]:** kartu statistik yang bisa diketuk menyaring di
+  atas, pekerjaan yang butuh perhatian berikutnya, daftar terbaru terakhir.
+  Angka tidak dobel; dashboard menjawab "apa yang harus saya lakukan",
+  bukan memamerkan semua grafik.
+- **Daftar [BAWAAN]:** sticky header, chip saringan, daftar/tabel bab 8,
+  pagination bab 10, satu tombol tambah. HP daftar di layar pertama.
+- **Detail [WAJIB]:** judul dan status di atas, aksi utama terlihat, isi
+  berkelompok seperlunya, riwayat di bawah atau tab. Field kosong
+  disembunyikan. Kembali menjaga posisi daftar.
+- **Pengaturan [WAJIB]:** satu tempat, kelompok jelas, perubahan langsung
+  berlaku atau tombol simpan yang jelas, yang berbahaya terpisah dan
+  berkonfirmasi. Pengaturan tidak pencar di halaman lain.
+- **Onboarding [BAWAAN]:** hanya langkah yang menghalangi pemakaian pertama,
+  bisa dilewati, progres terlihat, tidak meminta data yang belum perlu.
+  Selesai langsung ke pekerjaan utama, bukan tur sepuluh layar.
+- **Notifikasi [WAJIB]:** daftar terbaca manusia, belum dibaca jelas,
+  ketuk membuka konteksnya, tandai dibaca tidak menghilangkan isi,
+  pengaturan notifikasi di pengaturan. Lencana angka jujur dan terupdate.
+- **Halaman publik [WAJIB]:** tindakan atau cari di depan, bahasa paling
+  sederhana, tanpa login untuk informasi umum, kontak dan bantuan mudah
+  ditemukan, cepat di jaringan lambat.
+- **[PENGECUALIAN]** Landing page dan editor mengikuti bab 31, bukan pola
+  dashboard.
+- Benar: halaman detail barang dan detail pesanan susunannya sama. Salah:
+  tiap menu detailnya beda susunan, aksi utama kadang di atas kadang di
+  titik tiga.
+- Cara uji: buka pola yang sama di tiga menu; susunan, posisi aksi, dan
+  keadaan kosongnya harus sama.
+
+## 38. Lokalisasi: waktu, uang, bilangan, bahasa panjang, RTL
+
+- **[WAJIB] Waktu memakai zona pengguna dan dinyatakan.** Tanggal/waktu
+  ditampilkan dalam zona pengguna; bila beda zona penting (jadwal lintas
+  kota, tenggat), sebutkan zonanya. Simpan waktu mutlak, tampilkan lokal.
+  "Besok" dan "hari ini" mengikuti hari pengguna, bukan server.
+- **[WAJIB] Uang dan bilangan mengikuti bahasa.** Rupiah: "Rp1.250.000",
+  ribuan titik, desimal koma, tanpa ",00" bila tidak ada sen yang berarti.
+  Satuan menempel jelas: "12 kg", "3 hari", "80 Mbps". Angka di tabel
+  sejajar kanan/tabular.
+- **[BAWAAN] Bahasa panjang tidak merusak layout.** Label bahasa lain bisa
+  30–50% lebih panjang: tombol dan chip membesar atau melipat rapi, tidak
+  terpotong diam-diam, navigasi tidak bertumpuk. Uji dengan teks terpanjang
+  yang masuk akal.
+- **[BAWAAN] RTL disiapkan dari token arah.** Gunakan awal/akhir logis,
+  bukan kiri/kanan mentah, untuk margin, ikon arah, dan urutan. Angka dan
+  kode tetap terbaca benar di tengah teks RTL.
+- **[PENGECUALIAN]** Aplikasi satu bahasa satu zona boleh menyederhanakan,
+  tapi format angka/tanggal tetap konsisten di semua layar.
+- Benar: tenggat "26 Des 2026, 14.30 WIB" untuk pengguna di zona lain
+  dikonversi dan zonanya disebut. Salah: jam server tampil apa adanya dan
+  pengguna salah membaca tenggat.
+- Cara uji: ganti zona perangkat; tampilkan nilai rupiah besar dan kecil;
+  panjangkan label 50%; cermin layout RTL dan periksa ikon arah.
+
+## 39. Interaksi AI: saran, sumber, koreksi, jalan manual
+
+- **[WAJIB] Hasil AI adalah saran, bukan keputusan diam-diam.** Isian dari
+  AI/foto/OCR ditandai sebagai saran yang bisa diubah; yang menentukan
+  tetap pengguna. Koreksi pengguna tidak ditimpa hasil AI berikutnya.
+- **[WAJIB] Sumber dan ketidakpastian terlihat.** Jawaban AI menyebut dari
+  data/dokumen mana, dan bila tidak yakin, katakan tidak yakin dengan
+  pilihan untuk memeriksa, bukan mengarang angka, nama, atau tanggal.
+  Data yang tidak ada dinyatakan tidak ada.
+- **[WAJIB] Selalu ada jalan manual.** AI gagal, lambat, atau tidak tersedia:
+  pekerjaan tetap bisa selesai dengan cara biasa, tanpa layar buntu.
+  Keadaan memproses terlihat dan bisa dibatalkan untuk proses panjang.
+- **[BAWAAN]** Tampilkan beda sebelum/sesudah untuk suntingan AI, terima
+  sebagian bila bisa, dan catat di riwayat mana yang dari AI dan mana
+  koreksi manusia.
+- **[WAJIB] Privasi AI dinyatakan.** Data apa yang dikirim ke layanan AI,
+  terutama foto dan dokumen berisi data orang, dinyatakan sebelum kirim
+  pertama; data sensitif tidak dikirim tanpa persetujuan yang jelas.
+- **[PENGECUALIAN]** Otomasi AI berisiko rendah yang sudah disetujui boleh
+  berjalan di latar, tapi hasilnya tetap bisa dilihat, dikoreksi, dan
+  diurungkan.
+- Benar: foto label dibaca, field terisi sebagai saran bertanda, pengguna
+  membetulkan satu field, koreksinya menang. Salah: hasil AI langsung
+  tersimpan, angka karangan tampil seperti fakta.
+- Cara uji: beri foto buram dan data kosong; matikan layanan AI; periksa
+  saran bertanda, sumber disebut, dan jalan manual selesai.
+
+
+## 40. Lakukan dan Jangan
 
 Lakukan:
 
@@ -1484,13 +1930,15 @@ Lakukan:
 - Tabel hanya di layar lebar dan hanya untuk dibandingkan; HP daftar baris.
 - Pagination dan server-side sesuai ambang jumlah data.
 - Pilih kontrol dari pohon keputusan bab 13, bukan kebiasaan.
-- Sembunyikan scrollbar; lipat panel panjang; sticky header selalu menempel
-  dengan judul, cari, dan aksi utama terlihat.
+- Sembunyikan scrollbar di daerah yang jelas; beri indikator terlihat di
+  tabel lebar dan daerah gulir yang sulit ditemukan; lipat panel panjang;
+  sticky header selalu menempel dengan judul, cari, dan aksi utama terlihat.
 - Audit duplikat tiap layar: judul, label, statistik, tombol, pencarian,
   saringan, menu, masing-masing satu tempat.
 - Sampel bernomor per perangkat untuk selera; referensi dicocokkan literal;
   jangan regresi dari yang sudah disetujui.
-- Tandai field dengan warna border; validator warna saja.
+- Tandai field salah dengan border merah, ikon, dan pesan singkat;
+  teks status memakai token teks status yang lulus 4,5:1.
 - Kartu statistik bisa diketuk menyaring; angka tidak dobel.
 - Motion lengkap arah native, reduced motion dihormati.
 - Empat keadaan layar selalu dirancang.
@@ -1508,24 +1956,30 @@ Jangan:
 - Jangan HP desktop diperkecil atau desktop HP direntangkan.
 - Jangan tabel lebar di HP, jangan select untuk ratusan pilihan, jangan
   toggle untuk form yang harus disimpan, jangan radio lebih dari lima.
-- Jangan scrollbar terlihat, panel panjang tanpa collapse, menu menggulir
-  tanpa kendali.
+- Jangan menyembunyikan indikator gulir di tabel lebar, jangan panel
+  panjang tanpa collapse, jangan menu menggulir tanpa kendali.
 - Jangan kode mentah, ID internal, strip untuk nilai kosong.
 - Jangan tombol melayang atau navigasi bawah menutupi isi.
 - Jangan menanyakan yang bisa otomatis, jangan menambah langkah atas nama
   penyederhanaan.
 - Jangan motion menutupi layout semak, jangan mengarang angka, jangan fitur
   belum aktif tampil aktif.
-- Jangan toast membocorkan rahasia.
+- Jangan toast membocorkan rahasia, jangan sesi habis menghilangkan isian,
+  jangan konflik edit ditimpa diam-diam, jangan transaksi ganda.
+- Jangan memaksakan layout dashboard ke landing page, editor, analitik,
+  dan halaman publik.
 
-## 32. Checklist akhir per halaman
+## 41. Checklist akhir per halaman
 
 Perangkat dan layout:
 
-- [ ] HP native mobile: navigasi bawah maks 5, daftar di layar pertama,
-      maks dua baris kontrol, sheet penuh, satu kolom
+- [ ] Aplikasi operator: HP native mobile, navigasi bawah maks 5, daftar
+      di layar pertama, maks dua baris kontrol, sheet penuh, satu kolom.
+      Jenis aplikasi lain mengikuti pola bab 31, bukan dipaksa daftar.
 - [ ] Tablet tegak seperti HP besar; tablet miring desktop ringkas;
-      desktop sidebar bisa collapse, isi maks 1440, tidak ada lubang kosong
+      aplikasi operator desktop sidebar bisa collapse, isi maks 1440,
+      tidak ada lubang kosong. Landing, editor, analitik, dan publik
+      memakai navigasi jenisnya sendiri (bab 31).
 - [ ] Halaman pas layar, isi menggulir di areanya, kepala/kaki menempel
 - [ ] Sticky header menempel di HP dan desktop, smooth tidak glitch, garis
       pemisah saat menggulir, judul/cari/aksi utama tetap terlihat
@@ -1545,13 +1999,15 @@ Form dan kontrol:
 
 - [ ] Kontrol dipilih dari pohon keputusan bab 13
 - [ ] Form hanya field wajib dan aksi inti; sisanya dilipat atau otomatis
-- [ ] Terisi border aksen, kosong biasa, salah merah; simpan menempel;
+- [ ] Terisi border aksen, kosong biasa, salah merah berikon dan berpesan;
+      simpan menempel;
       keluar berisi konfirmasi
 - [ ] Satu tombol utama; aksi merusak konfirmasi dan bisa diurungkan
 
 Gerak dan keadaan:
 
-- [ ] Scrollbar tidak terlihat di mana pun; panel panjang bisa collapse
+- [ ] Scrollbar tersembunyi di daerah jelas, indikator terlihat di tabel
+      lebar/daerah sulit ditemukan; panel panjang bisa collapse
 - [ ] Motion mulus arah native, reduced motion dihormati, tidak glitch
 - [ ] Kosong, loading skeleton, error, offline dirancang dengan jalan keluar
 - [ ] Tombol melayang dan navigasi bawah tidak menutupi isi
@@ -1561,8 +2017,9 @@ Gerak dan keadaan:
 - [ ] Screenshot desktop dan HP dilihat satu per satu; alur nyata diklik
 - [ ] Sampel dipilih per perangkat; referensi dicocokkan berdampingan; tidak
       ada regresi dari tampilan yang sudah disetujui
-- [ ] QA 10 putaran, sapu duplikat dan label mentah, PDF hanya bagian yang
-      dikerjakan, lokal dulu push sesudah persetujuan
+- [ ] QA lulus kriteria bab 24 (bukan sekadar jumlah putaran), sapu
+      duplikat dan label mentah, PDF hanya bagian yang dikerjakan, lokal
+      dulu push sesudah persetujuan
 
 Bahasa, token, brand, dan media:
 
@@ -1583,3 +2040,25 @@ Bahasa, token, brand, dan media:
       penanda posisi satu, versi baca HP bila dibaca di HP
 - [ ] Identitas terapan: hanya yang relevan, proof fisik untuk cetak,
       mockup tidak dianggap bukti produksi
+
+Perilaku nyata (v3.1):
+
+- [ ] Jenis aplikasi disebut; layout tidak dipaksakan dashboard; aturan
+      wajib/bawaan/pengecualian dihormati
+- [ ] Aksesibilitas WCAG 2.2 AA: keyboard penuh, fokus terlihat, buta
+      warna aman, reflow 320px, kontras teks status lulus 4,5:1
+- [ ] Login/SSO/MFA manusia; sesi habis tidak menghilangkan isian; hak
+      akses tidak berakhir error; privasi tidak bocor ke toast/URL
+- [ ] Simpan gagal isian utuh; transaksi tidak ganda; konflik edit tampil
+      sebagai perbandingan; hapus bisa diurungkan
+- [ ] Import pratinjau, duplikat diputuskan pengguna, hasil sebagian
+      beraporan; ekspor sesuai saringan dan tidak terpotong diam-diam
+- [ ] Keyboard virtual dan safe area aman; izin kamera beralasan dan ada
+      jalan manual; printer gagal tidak menggantung pekerjaan
+- [ ] Performa: LCP ≤2,5 detik, INP ≤200ms, CLS ≤0,1 persentil 75;
+      jaringan lambat dan perangkat kelas bawah diuji
+- [ ] Pola halaman konsisten: login, dashboard, detail, pengaturan,
+      onboarding, notifikasi, publik
+- [ ] Zona waktu, rupiah, satuan, bahasa panjang, dan RTL tidak merusak
+- [ ] AI sebagai saran bersumber, ketidakpastian jujur, koreksi menang,
+      jalan manual selalu ada

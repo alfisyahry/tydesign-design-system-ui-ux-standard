@@ -26,7 +26,16 @@ where a source conflicted with this standard, this standard won.
   empty states, toasts, confirmations, placeholders, and help text, with
   meaning, facts, and numbers preserved exactly.
 
-Both projects are MIT licensed: permission is granted to use, copy, modify,
+## Noto Sans (gallery font)
+
+- Project: Noto Sans, Latin subset bundled in `examples/fonts/` as
+  "TyDesign Sans" so gallery rendering and visual baselines do not
+  depend on machine fonts
+- Upstream: https://github.com/google/fonts (Noto Sans)
+- License: SIL Open Font License 1.1, full text in
+  `examples/fonts/LICENSE.txt`
+
+Both projects above are MIT licensed: permission is granted to use, copy, modify,
 and distribute, provided the copyright and permission notices are included.
 This file is that notice for the adopted material. TyDesign itself is MIT
 licensed; see [LICENSE](LICENSE).

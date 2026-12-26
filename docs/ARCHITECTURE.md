@@ -15,7 +15,8 @@ flowchart TD
     C --> B[Behavior<br/>scroll, motion, icons, accessibility: chapters 19-22]
     B --> W[PWA and process<br/>chapters 23-24]
     W --> L[Language, tokens, brand, media<br/>chapters 25-30]
-    L --> Q[Do/don't, checklist<br/>chapters 31-32]
+    L --> R[Real-world behavior<br/>app types, security, transactions, import/export,<br/>devices, performance, patterns, localization, AI: chapters 31-39]
+    R --> Q[Do/don't, checklist<br/>chapters 40-41]
     S[skills/tydesign/SKILL.md] -.->|points to| T
     E[examples/index.html] -.->|demonstrates| C
 ```
@@ -56,12 +57,15 @@ and whether one or many can be picked; the answer names the control.
 flowchart LR
     A[Build screen] --> B[Screenshot desktop and phone]
     B --> C[View each screenshot one by one]
-    C --> D[Chapter 32 checklist + duplicate audit]
+    C --> D[Chapter 41 checklist + duplicate audit]
     D -->|Finding| E[Fix]
     E --> B
     D -->|Clean| F[Ship, note unproven limits]
 ```
 
-Chapter 24 fixes the check sizes (360/390/430/768/1024/1440, zoom
-80-125%) and the rule that a delivery is only done after the screenshots
-were actually seen, not after tests passed.
+Chapter 24 fixes the check sizes (320/360/390/430/768/1024/1440, zoom
+80-125% and 400%, virtual keyboard open) and QA passes by criteria, not
+by a fixed number of rounds: rounds repeat until every criterion passes,
+and stop as soon as they do. Important rules carry a level (mandatory,
+default, exception), right/wrong examples, and a test, so many agents
+apply the standard the same way.

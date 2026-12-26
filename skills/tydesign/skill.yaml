@@ -1,5 +1,5 @@
 name: "tydesign"
 title: "TyDesign — Design System and UI/UX Standard"
-description: "General design standard in DESIGN.md, for any app: neutral tokens with one replaceable accent, typography, spacing, components, sticky header, no duplicate labels, hidden scrollbars, collapse, per-device layout, pagination and server-side thresholds, input decision tree, PWA splash screen. Read DESIGN.md at the repository root before any UI/UX work."
+description: "General design standard in DESIGN.md v3.2.2, for any app: neutral tokens with one replaceable accent, typography, spacing, components, sticky header, no duplicate labels, scroll indicators where discovery is hard, collapse, per-device layout, pagination and server-side thresholds, input decision tree, PWA splash screen, security UX, data transactions, import/export, measured performance, localization, AI interaction. Includes an interactive gallery and automated tests. Read DESIGN.md at the repository root before any UI/UX work; run node tests/run.mjs after changing the standard or gallery."
 category: "Creation"
 include_in_prompt: false

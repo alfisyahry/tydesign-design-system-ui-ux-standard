@@ -1,8 +1,9 @@
 # TyDesign — Design System and UI/UX Standard
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Chapters](https://img.shields.io/badge/DESIGN.md-32%20chapters-2563EB.svg)](DESIGN.md)
+[![Chapters](https://img.shields.io/badge/DESIGN.md-41%20chapters-2563EB.svg)](DESIGN.md)
 [![Agent skill](https://img.shields.io/badge/agent%20skill-included-2563EB.svg)](skills/tydesign/SKILL.md)
+[![Version](https://img.shields.io/badge/version-3.2.2-2563EB.svg)](CHANGELOG.md)
 
 Most design systems tell you what a button looks like. They rarely tell you
 when a table should become a list, when pagination has to move to the
@@ -12,7 +13,7 @@ or feel crowded, and they usually get answered differently on every screen.
 
 TyDesign answers them in one place. It is a complete, general design system
 and UI/UX standard for web apps and PWAs, written as a single
-[`DESIGN.md`](DESIGN.md) with design tokens in the frontmatter and 32
+[`DESIGN.md`](DESIGN.md) with design tokens in the frontmatter and 41
 chapters of rules. The rules came from daily product work: screens that
 felt cramped, labels that showed up twice, headers that scrolled away,
 phone layouts that were just desktop layouts made smaller. Each rule has a
@@ -37,7 +38,7 @@ language. The tokens, thresholds, and structure work in any language.
   covers select, combo box, radio, toggle, chip, segmented control,
   checkbox, stepper, and slider.
 - **The details people notice.** Sticky headers, no duplicate labels,
-  hidden scrollbars, collapse for long panels, stat cards that filter on
+  scroll indicators where scrolling is hard to discover, collapse for long panels, stat cards that filter on
   tap, empty, loading, error, and offline states.
 - **Motion with manners.** Shared element, spring, morph, stagger, and
   exit animations that can be interrupted, plus reduced motion.
@@ -47,9 +48,20 @@ language. The tokens, thresholds, and structure work in any language.
   toasts written the way people talk, without changing the facts.
 - **Brand, banners, slides, and applied identity**, so the product and
   everything around it stay in one visual language.
+- **Real-world behavior.** WCAG 2.2 AA accessibility, security UX (login,
+  SSO, MFA, expired sessions, permissions, privacy), data transactions with
+  edit conflicts shown as a comparison instead of silent overwrites,
+  import/export with preview and partial results, device interaction
+  (virtual keyboard, safe area, camera/QR, printers), measured performance
+  (Core Web Vitals at the 75th percentile), page patterns, localization,
+  and AI interaction where results stay suggestions with sources.
+- **Rules with levels.** Important rules are marked mandatory, default, or
+  exception, with right/wrong examples and a way to test them. App types
+  are distinguished, so a dashboard layout is never forced onto a landing
+  page, editor, or analytics tool.
 - **A final checklist** you run page by page before shipping.
 
-## The 32 chapters
+## The 41 chapters
 
 | # | Chapter |
 |---|---------|
@@ -83,8 +95,17 @@ language. The tokens, thresholds, and structure work in any language.
 | 28 | Banners, covers, social photos, and posters |
 | 29 | Slides and presentations |
 | 30 | Applied identity |
-| 31 | Do and Don't |
-| 32 | Final per-page checklist |
+| 31 | App types: same standard, no forced dashboard |
+| 32 | Security UX: login, sessions, permissions, privacy |
+| 33 | Data transactions: failure, conflicts, duplicates, undo |
+| 34 | Import and export |
+| 35 | Real device interaction: keyboard, safe area, camera, printer |
+| 36 | Measured performance (Core Web Vitals) |
+| 37 | Page patterns |
+| 38 | Localization: time zones, currency, RTL |
+| 39 | AI interaction: suggestions, sources, manual fallback |
+| 40 | Do and Don't |
+| 41 | Final per-page checklist |
 
 ## Use it in a project
 
@@ -102,7 +123,7 @@ colors:
 ```
 
 Everything else stays. Build each screen against the rules, then run the
-chapter 32 checklist before you ship the page. If a product needs to break
+chapter 41 checklist before you ship the page. If a product needs to break
 a threshold, write the decision down instead of drifting quietly.
 
 ## Use it as an agent skill
@@ -126,7 +147,7 @@ flowchart TD
     E --> F
     F --> G[Build with tokens, one accent, no duplicate labels]
     G --> H[Empty, loading, error, offline states]
-    H --> I[Chapter 32 checklist, screenshots on phone and desktop]
+    H --> I[Chapter 41 checklist, screenshots on phone and desktop]
     I -->|Finding| G
     I -->|Clean| J[Ship]
 ```
@@ -147,19 +168,76 @@ flowchart TD
 |---|---|
 | ![Collapse](assets/collapse.png) | ![Splash](assets/splash.png) |
 
-[`examples/index.html`](examples/index.html) is a live component gallery
-built to this standard: desktop sidebar with stat cards, table, and
-pagination; phone navigation and lists; every input type; form states;
-sheet, dialog, and toast; empty, loading, and offline states; collapse;
-and the PWA splash screen. Open it in a browser and resize the window to
-watch the layout change per device.
+[`examples/index.html`](examples/index.html) is a real interactive
+gallery, not a mockup. Open it in a browser, resize the window, and try
+things: stat cards filter the table, pagination clicks through 60 rows,
+the form validates with an icon and a plain message, every input type
+works (select, combo, radio, toggle, chip, segmented, checkbox, stepper,
+slider), and sheet, dialog, toast, collapse, screen states, and splash
+all run. Wide tables and the log panel keep a visible scroll indicator,
+per the chapter 19 exception.
+
+Gallery tokens are generated from the `DESIGN.md` frontmatter
+(`node tools/tokens.mjs` writes `examples/tokens.css`), so the demo can
+never drift from the standard.
+
+## Tests
+
+```bash
+node tests/run.mjs
+```
+
+64 checks, no dependencies beyond Node and a Chrome binary
+(`CHROME_BIN` if it is not on the usual paths): token sync, text
+contrast at 4.5:1 or better, focus-ring contrast at 3:1 or better, no horizontal overflow at
+320/390/768/1024/1440px, keyboard focus, focus trapped in sheet and
+dialog and returned to the opener on Esc, form error messages and
+connected labels, pagination and filtering behavior with keyboard focus kept on the
+active page button, stat-card numbers
+equal to their filtered list totals, the phone layout showing a
+title-meta-status list instead of a table, and visual regression for
+desktop and phone against baselines with a 1.5% pixel tolerance. CI
+runs the same suite.
+
+Visual regression is pinned to one whole environment, not only a
+browser version: the exact CI runner OS **ubuntu-24.04** (`PINNED_OS`
+in `tests/run.mjs`, never `ubuntu-latest`), Chromium **160.0.8195.19**
+(`PINNED_CHROMIUM`, installed exactly in CI), and a bundled gallery
+font (`examples/fonts/`, a Latin subset of Noto Sans under the SIL
+Open Font License), not whatever fonts a machine happens to have.
+Baselines are made in that same environment and recorded in
+`tests/baselines/ENVIRONMENT.md`; the visual verdict is only
+authoritative there. On any other OS or browser the visual checks
+report as skipped with the diff shown. That is expected on Windows,
+even with the pinned Chromium: font rasterization differs between
+operating systems, so a few percent of pixel diff there does not mean
+the gallery changed. CI provides the authoritative visual verdict on
+every push. Baselines are never auto-created, auto-updated, or
+written by CI; a missing baseline fails the suite.
+
+On Windows, run the suite for the functional checks; the two visual
+checks will report as skipped with their diff:
+
+```powershell
+node tests/run.mjs
+```
+
+Update visual baselines only deliberately, in the pinned environment
+above, after viewing the screenshots one by one:
+`node tests/run.mjs --update-baselines`. The command is refused
+outside that environment.
 
 ## Repository layout
 
 ```
 DESIGN.md                 the standard, single source of truth
 skills/tydesign/          agent skill that applies the standard
-examples/index.html       live component gallery
+examples/index.html       interactive component gallery
+examples/tokens.css       generated from DESIGN.md, do not edit
+examples/fonts/           bundled pinned gallery font (OFL)
+tools/tokens.mjs          token sync from DESIGN.md frontmatter
+tools/screenshots.mjs     regenerate assets/ from the gallery
+tests/run.mjs             automated standard tests (64 checks)
 docs/ARCHITECTURE.md      how the standard is structured, with diagrams
 docs/adr/                 decision records
 NOTICE.md                 sources and attribution
