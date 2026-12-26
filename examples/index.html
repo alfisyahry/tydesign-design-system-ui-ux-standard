@@ -1,0 +1,416 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+::-webkit-scrollbar{display:none}*{scrollbar-width:none}
+body{background:#F8FAFC;color:#0F172A}
+.sec{display:none}.sec.on{display:block}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgb(15 23 42/.04),0 8px 24px rgb(15 23 42/.06)}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn-p{background:#2563EB;color:#fff;border-color:#2563EB}
+.btn-d{color:#DC2626}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:#2563EB;color:#fff;border-color:#2563EB}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.b-ok{background:#F0FDF4;color:#15803D}.b-warn{background:#FFFBEB;color:#B45309}.b-bad{background:#FEF2F2;color:#B91C1C}.b-info{background:#EFF6FF;color:#1D4ED8}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.lbl{font-size:12px;font-weight:600;color:#64748B;letter-spacing:.02em}
+.num{font-size:28px;font-weight:700;line-height:1.1}
+.mut{color:#64748B}.small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:#64748B;font-weight:600;padding:12px 16px;border-bottom:1px solid #E2E8F0}
+td{padding:14px 16px;border-bottom:1px solid #F1F5F9}
+tr:last-child td{border-bottom:none}
+.input{height:44px;border:1.5px solid #CBD5E1;border-radius:12px;padding:0 14px;font-size:14px;display:flex;align-items:center;justify-content:space-between;background:#fff;gap:8px}
+.input.filled{border:2px solid #2563EB}
+.input.err{border:2px solid #DC2626;background:#FEF2F2}
+.flabel{font-size:13px;font-weight:600;margin-bottom:6px}
+.flabel.err{color:#DC2626}
+.tgl{width:48px;height:28px;border-radius:999px;background:#CBD5E1;position:relative;flex:none}
+.tgl.on{background:#2563EB}.tgl:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25)}
+.tgl.on:after{left:23px}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;flex:none;display:grid;place-items:center}
+.radio.on{border-color:#2563EB}.radio.on:after{content:"";width:10px;height:10px;border-radius:50%;background:#2563EB}
+.check{width:20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;flex:none;display:grid;place-items:center;color:#fff;font-size:13px}
+.check.on{background:#2563EB;border-color:#2563EB}
+.seg{display:flex;background:#F1F5F9;border-radius:12px;padding:4px;gap:4px}
+.seg div{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-size:13px;font-weight:600;color:#475569}
+.seg div.on{background:#fff;color:#0F172A;box-shadow:0 1px 3px rgb(15 23 42/.12)}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:36px;height:36px;border-radius:50%;background:#EFF6FF;color:#1D4ED8;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.bar{height:8px;border-radius:999px;background:#F1F5F9;overflow:hidden}.bar i{display:block;height:100%;background:#2563EB;border-radius:999px}
+.skel{border-radius:10px;background:linear-gradient(90deg,#F1F5F9,#E8EEF5,#F1F5F9)}
+h2{font-size:16px;font-weight:650}
+.cap{font-size:12px;color:#64748B;font-weight:600;margin:0 0 10px}
+</style></head><body>
+
+<!-- DESKTOP APP -->
+<section class="sec" id="desktop">
+<div style="display:flex;height:100vh">
+ <aside style="width:264px;background:#fff;border-right:1px solid #E2E8F0;padding:20px 14px;display:flex;flex-direction:column;gap:4px">
+  <div class="row" style="padding:4px 10px 18px"><div style="width:34px;height:34px;border-radius:10px;background:#2563EB;color:#fff;display:grid;place-items:center;font-weight:800">A</div><b style="font-size:16px">Aplikasi</b></div>
+  <div style="padding:11px 12px;border-radius:12px;font-size:14px;color:#334155">▦&ensp;Beranda</div>
+  <div style="padding:11px 12px;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font-weight:650;font-size:14px">▤&ensp;Barang</div>
+  <div style="padding:11px 12px;border-radius:12px;font-size:14px;color:#334155">⇥&ensp;Masuk</div>
+  <div style="padding:11px 12px;border-radius:12px;font-size:14px;color:#334155">⇤&ensp;Keluar</div>
+  <div style="padding:11px 12px;border-radius:12px;font-size:14px;color:#334155">▥&ensp;Laporan <span style="float:right;color:#94A3B8">▾</span></div>
+  <div style="padding:11px 12px;border-radius:12px;font-size:14px;color:#334155">⚙&ensp;Pengaturan</div>
+  <div style="margin-top:auto" class="row"><div class="av">PG</div><div><div style="font-size:14px;font-weight:650">Pengguna</div><div class="small mut">Admin</div></div></div>
+ </aside>
+ <main style="flex:1;padding:0 24px 24px;overflow:hidden">
+  <div class="row" style="height:56px;justify-content:space-between">
+   <b style="font-size:20px">Barang</b>
+   <div class="row"><span style="font-size:18px;color:#475569">⌕</span><button class="btn btn-p">+ Tambah Barang</button></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 16px">
+   <div class="card" style="padding:18px 20px"><div class="lbl">SEMUA BARANG</div><div class="num" style="margin-top:6px">1.250</div></div>
+   <div class="card" style="padding:18px 20px"><div class="lbl">TERSEDIA</div><div class="num" style="margin-top:6px">1.102</div></div>
+   <div class="card" style="padding:18px 20px;border:2px solid #2563EB"><div class="lbl" style="color:#1D4ED8">STOK MENIPIS · TERPILIH</div><div class="num" style="margin-top:6px">37</div></div>
+   <div class="card" style="padding:18px 20px"><div class="lbl">RUSAK</div><div class="num" style="margin-top:6px">11</div></div>
+  </div>
+  <div class="row" style="margin-bottom:14px">
+   <span class="chip on">Semua</span><span class="chip">Tersedia</span><span class="chip">Menipis</span><span class="chip">Rusak</span>
+   <span style="margin-left:auto" class="small mut">37 barang · saringan dari kartu di atas</span>
+  </div>
+  <div class="card" style="overflow:hidden">
+   <table><tr><th>Barang</th><th>Lokasi</th><th style="text-align:right">Stok</th><th>Status</th><th></th></tr>
+   <tr><td><b>Laptop Lenovo ThinkPad</b></td><td class="mut">Gedung A · R.201</td><td style="text-align:right">3</td><td><span class="badge b-warn"><span class="dot"></span>Menipis</span></td><td class="mut">⋯</td></tr>
+   <tr><td><b>Proyektor Epson EB-X49</b></td><td class="mut">Gedung A · R.105</td><td style="text-align:right">2</td><td><span class="badge b-warn"><span class="dot"></span>Menipis</span></td><td class="mut">⋯</td></tr>
+   <tr><td><b>Kursi Kuliah Chitose</b></td><td class="mut">Gedung B · Gudang</td><td style="text-align:right">8</td><td><span class="badge b-ok"><span class="dot"></span>Tersedia</span></td><td class="mut">⋯</td></tr>
+   <tr><td><b>Switch MikroTik CRS326</b></td><td class="mut">Gedung A · Server</td><td style="text-align:right">1</td><td><span class="badge b-bad"><span class="dot"></span>Habis</span></td><td class="mut">⋯</td></tr>
+   <tr><td><b>Printer HP LaserJet</b></td><td class="mut">Gedung C · TU</td><td style="text-align:right">4</td><td><span class="badge b-ok"><span class="dot"></span>Tersedia</span></td><td class="mut">⋯</td></tr></table>
+   <div class="row" style="padding:14px 16px;justify-content:space-between;border-top:1px solid #F1F5F9">
+    <span class="small mut">1–25 dari 1.250 barang</span>
+    <div class="row" style="gap:6px"><span class="chip">‹ Sebelum</span><span class="chip on">1</span><span class="chip">2</span><span class="chip">3</span><span class="mut">…</span><span class="chip">50</span><span class="chip">Sesudah ›</span></div>
+   </div>
+  </div>
+ </main>
+</div>
+</section>
+
+<!-- PHONE APP -->
+<section class="sec" id="phone">
+<div style="height:100vh;display:flex;flex-direction:column;position:relative">
+ <div class="row" style="height:56px;padding:0 16px;justify-content:space-between;background:#fff;border-bottom:1px solid #F1F5F9">
+  <b style="font-size:20px">Barang</b><span style="font-size:20px;color:#475569">⌕&ensp;⋯</span>
+ </div>
+ <div style="padding:16px;flex:1;overflow:hidden">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+   <div class="card" style="padding:16px"><div class="lbl">SEMUA</div><div class="num" style="font-size:24px;margin-top:4px">1.250</div></div>
+   <div class="card" style="padding:16px;border:2px solid #2563EB"><div class="lbl" style="color:#1D4ED8">MENIPIS</div><div class="num" style="font-size:24px;margin-top:4px">37</div></div>
+  </div>
+  <div class="row" style="gap:8px;margin-bottom:14px;overflow:hidden">
+   <span class="chip on">Semua</span><span class="chip">Tersedia</span><span class="chip">Menipis</span><span class="chip">Rusak</span>
+  </div>
+  <div class="card" style="overflow:hidden">
+   <div class="row" style="padding:15px 16px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Laptop Lenovo ThinkPad</b><div class="small mut" style="margin-top:2px">Gedung A · R.201 · Stok 3</div></div><span class="badge b-warn"><span class="dot"></span>Menipis</span></div>
+   <div class="row" style="padding:15px 16px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Proyektor Epson</b><div class="small mut" style="margin-top:2px">Gedung A · R.105 · Stok 2</div></div><span class="badge b-warn"><span class="dot"></span>Menipis</span></div>
+   <div class="row" style="padding:15px 16px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Kursi Kuliah Chitose</b><div class="small mut" style="margin-top:2px">Gedung B · Stok 8</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+   <div class="row" style="padding:15px 16px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Switch MikroTik</b><div class="small mut" style="margin-top:2px">Server · Stok 1</div></div><span class="badge b-bad"><span class="dot"></span>Habis</span></div>
+   <div class="row" style="padding:15px 16px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Printer HP LaserJet</b><div class="small mut" style="margin-top:2px">Gedung C · TU · Stok 4</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+   <div class="row" style="padding:15px 16px;justify-content:space-between"><div><b>AC Daikin 1 PK</b><div class="small mut" style="margin-top:2px">Gedung B · R.301 · Stok 6</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+  </div>
+ </div>
+ <button class="btn btn-p" style="position:absolute;right:16px;bottom:84px;height:52px;border-radius:999px;padding:0 20px;box-shadow:0 8px 32px rgb(15 23 42/.22)">+ Barang</button>
+ <nav style="height:64px;background:#fff;border-top:1px solid #E2E8F0;display:flex">
+  <div style="flex:1;display:grid;place-items:center;color:#94A3B8;font-size:11px;font-weight:600"><span>▦<br>Beranda</span></div>
+  <div style="flex:1;display:grid;place-items:center;color:#2563EB;font-size:11px;font-weight:700"><span>▤<br>Barang</span></div>
+  <div style="flex:1;display:grid;place-items:center;color:#94A3B8;font-size:11px;font-weight:600"><span>⇥<br>Masuk</span></div>
+  <div style="flex:1;display:grid;place-items:center;color:#94A3B8;font-size:11px;font-weight:600"><span>⇤<br>Keluar</span></div>
+  <div style="flex:1;display:grid;place-items:center;color:#94A3B8;font-size:11px;font-weight:600"><span>☰<br>Lainnya</span></div>
+ </nav>
+</div>
+</section>
+
+<!-- INPUTS -->
+<section class="sec" id="inputs">
+<div style="padding:28px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+ <div class="card" style="padding:20px"><p class="cap">SELECT BOX · 6–15 PILIHAN DIKENAL</p>
+  <div class="flabel">Tahun anggaran</div><div class="input filled">2026 <span class="mut">▾</span></div>
+  <div style="height:14px"></div><p class="cap">COMBO BOX · RATUSAN, KETIK UNTUK SARING</p>
+  <div class="flabel">Penanggung jawab</div><div class="input filled">Rang… <span class="mut">⌕</span></div>
+  <div class="card" style="margin-top:8px;padding:6px;box-shadow:0 4px 12px rgb(15 23 42/.08)">
+   <div class="row" style="padding:9px 10px"><div class="av" style="width:30px;height:30px">RS</div><div><b class="small">Rina Sari</b><div class="small mut">Tim · Kepala</div></div></div>
+   <div class="row" style="padding:9px 10px;background:#EFF6FF;border-radius:10px"><div class="av" style="width:30px;height:30px">RA</div><div><b class="small">Rani Amelia</b><div class="small mut">Keuangan</div></div><span style="margin-left:auto;color:#2563EB">✓</span></div>
+  </div></div>
+ <div class="card" style="padding:20px"><p class="cap">RADIO · 2–5 PILIHAN TERLIHAT</p>
+  <div class="flabel">Prioritas</div>
+  <div class="row" style="padding:11px 12px;border:1.5px solid #E2E8F0;border-radius:12px;margin-bottom:8px"><span class="radio"></span>Rendah</div>
+  <div class="row" style="padding:11px 12px;border:2px solid #2563EB;border-radius:12px;margin-bottom:8px"><span class="radio on"></span><b>Sedang</b></div>
+  <div class="row" style="padding:11px 12px;border:1.5px solid #E2E8F0;border-radius:12px"><span class="radio"></span>Tinggi</div>
+  <div style="height:16px"></div><p class="cap">SEGMENTED · 2–4 PENDEK</p>
+  <div class="seg"><div>Hari ini</div><div class="on">Minggu ini</div><div>Bulan ini</div></div>
+  <div style="height:16px"></div><p class="cap">CHIP PILIHAN · BOLEH BANYAK</p>
+  <div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip on">Umum</span><span class="chip on">Akademik</span><span class="chip">Keuangan</span><span class="chip">Kegiatan</span></div>
+ </div>
+ <div class="card" style="padding:20px"><p class="cap">TOGGLE · LANGSUNG BERLAKU</p>
+  <div class="row" style="justify-content:space-between;padding:6px 0"><span>Notifikasi WhatsApp</span><span class="tgl on"></span></div>
+  <div class="row" style="justify-content:space-between;padding:6px 0"><span>Ringkasan harian</span><span class="tgl"></span></div>
+  <div style="height:14px"></div><p class="cap">CHECKBOX · DI DALAM FORM</p>
+  <div class="row" style="padding:6px 0"><span class="check on">✓</span>Tampilkan di halaman publik</div>
+  <div class="row" style="padding:6px 0"><span class="check"></span>Kirim salinan ke email</div>
+  <div style="height:14px"></div><p class="cap">STEPPER · JUMLAH KECIL PASTI</p>
+  <div class="row"><span class="flabel" style="margin:0">Jumlah unit</span>
+   <span style="margin-left:auto" class="row"><button class="btn" style="width:44px;padding:0;justify-content:center">−</button><b style="width:32px;text-align:center">3</b><button class="btn" style="width:44px;padding:0;justify-content:center">+</button></span></div>
+  <div style="height:14px"></div><p class="cap">SLIDER · NILAI TERASA</p>
+  <div class="row"><div class="bar" style="flex:1"><i style="width:80%"></i></div><b>80%</b></div>
+ </div>
+</div>
+</section>
+
+<!-- FORM -->
+<section class="sec" id="form">
+<div style="display:flex;gap:24px;padding:28px 32px;justify-content:center">
+ <div class="card" style="width:520px;padding:24px">
+  <h2 style="font-size:20px;margin-bottom:4px">Tambah Barang</h2>
+  <p class="small mut" style="margin-bottom:18px">Langkah 1 dari 3 · Identitas</p>
+  <div class="bar" style="margin-bottom:20px"><i style="width:33%"></i></div>
+  <div class="flabel">Kategori</div><div class="input filled">Laptop <span class="mut">▾</span></div>
+  <div style="height:14px"></div>
+  <div class="flabel">Merek dan model</div><div class="input filled">Lenovo ThinkPad T14</div>
+  <div style="height:14px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+   <div><div class="flabel">Tahun beli</div><div class="input">2026</div></div>
+   <div><div class="flabel err">Jumlah</div><div class="input err">0</div></div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="flabel">Foto label</div>
+  <div class="row"><div style="width:76px;height:76px;border:2px dashed #CBD5E1;border-radius:16px;display:grid;place-items:center;color:#64748B;font-size:24px">＋</div>
+  <div style="width:76px;height:76px;border-radius:16px;background:#EFF6FF;display:grid;place-items:center;color:#1D4ED8;font-size:24px">▣</div>
+  <span class="small mut">Hasil baca terisi otomatis,<br>bisa diubah</span></div>
+  <div class="row" style="margin-top:22px;justify-content:space-between"><button class="btn">Kembali</button><button class="btn btn-p" style="min-width:160px;justify-content:center">Lanjut</button></div>
+ </div>
+ <div style="width:360px">
+  <p class="cap">KEADAAN FIELD DARI WARNA BORDER</p>
+  <div class="card" style="padding:20px">
+   <div class="flabel">Terisi</div><div class="input filled">Border aksen tebal</div><div style="height:12px"></div>
+   <div class="flabel">Kosong</div><div class="input"><span class="mut">Border biasa</span></div><div style="height:12px"></div>
+   <div class="flabel err">Salah</div><div class="input err">Border merah, latar lembut</div>
+  </div>
+  <p class="cap" style="margin-top:20px">DETAIL DILIPAT</p>
+  <div class="card" style="padding:6px 20px">
+   <div class="row" style="height:52px;justify-content:space-between"><b>Detail tambahan</b><span class="mut">▾</span></div>
+   <div class="row" style="height:52px;justify-content:space-between;border-top:1px solid #F1F5F9"><b>Riwayat</b><span class="mut">▸</span></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- SHEET + DIALOG -->
+<section class="sec" id="sheet">
+<div style="display:flex;gap:32px;padding:28px 32px;justify-content:center;align-items:flex-start">
+ <div>
+  <p class="cap">SHEET HP · PENUH, KAKI MENEMPEL</p>
+  <div style="width:360px;height:640px;background:#fff;border:1px solid #E2E8F0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 32px rgb(15 23 42/.12)">
+   <div class="row" style="padding:18px 20px;justify-content:space-between;border-bottom:1px solid #F1F5F9"><b style="font-size:18px">Detail Gangguan</b><span class="mut" style="font-size:20px">✕</span></div>
+   <div style="padding:20px;flex:1">
+    <span class="badge b-bad"><span class="dot"></span>Tinggi</span>
+    <h2 style="font-size:18px;margin:12px 0 4px">Internet Gedung B putus</h2>
+    <p class="small mut">Dilaporkan 09.12 · Ruang 204</p>
+    <div style="height:18px"></div>
+    <div class="lbl">PETUGAS</div><div class="row" style="margin:8px 0 16px"><div class="av">AN</div><b>Andi</b></div>
+    <div class="lbl">PROGRES</div>
+    <div class="row" style="margin-top:8px"><div class="bar" style="flex:1"><i style="width:60%"></i></div><b>60%</b></div>
+   </div>
+   <div style="padding:16px 20px;border-top:1px solid #F1F5F9;display:grid;gap:10px">
+    <button class="btn btn-p" style="justify-content:center;height:52px">Ambil Sendiri</button>
+    <button class="btn" style="justify-content:center">Tugaskan ke Petugas</button>
+   </div>
+  </div>
+ </div>
+ <div>
+  <p class="cap">DIALOG DESKTOP · KONFIRMASI BAHAYA</p>
+  <div class="card" style="width:440px;padding:24px;box-shadow:0 4px 12px rgb(15 23 42/.08),0 16px 40px rgb(15 23 42/.10)">
+   <h2 style="font-size:18px">Hapus barang ini?</h2>
+   <p class="small" style="color:#475569;margin:10px 0 20px;line-height:1.55">Laptop Lenovo ThinkPad dan riwayatnya akan dihapus. Tindakan ini tidak bisa dibatalkan.</p>
+   <div class="row" style="justify-content:flex-end"><button class="btn">Batal</button>
+   <button class="btn" style="background:#DC2626;color:#fff;border-color:#DC2626">Hapus Barang</button></div>
+  </div>
+  <p class="cap" style="margin-top:24px">MENU TITIK TIGA · AKSI SEKUNDER DAN MERUSAK</p>
+  <div class="card" style="width:260px;padding:6px;box-shadow:0 4px 12px rgb(15 23 42/.08)">
+   <div style="padding:11px 12px;border-radius:10px;font-size:14px">Lihat detail</div>
+   <div style="padding:11px 12px;border-radius:10px;font-size:14px">Ubah</div>
+   <div style="padding:11px 12px;border-radius:10px;font-size:14px">Duplikat</div>
+   <div style="padding:11px 12px;border-radius:10px;font-size:14px;color:#DC2626;border-top:1px solid #F1F5F9">Hapus</div>
+  </div>
+  <p class="cap" style="margin-top:24px">TOAST DENGAN URUNGKAN</p>
+  <div style="background:#0F172A;color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;width:440px;font-size:14px">
+   <span>Barang diarsipkan</span><b style="color:#93C5FD">Urungkan</b>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- STATES -->
+<section class="sec" id="states">
+<div style="padding:28px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+ <div><p class="cap">KOSONG · BELUM ADA DATA</p>
+  <div class="card" style="padding:36px 24px;text-align:center">
+   <div style="width:56px;height:56px;border-radius:18px;background:#EFF6FF;color:#2563EB;display:grid;place-items:center;font-size:26px;margin:0 auto 14px">▤</div>
+   <b>Belum ada barang</b><p class="small mut" style="margin:6px 0 18px">Barang pertama akan tampil di sini.</p>
+   <button class="btn btn-p">+ Tambah Barang</button>
+  </div></div>
+ <div><p class="cap">LOADING · SKELETON SEBENTUK ISI</p>
+  <div class="card" style="padding:20px">
+   <div class="skel" style="height:18px;width:55%"></div><div style="height:12px"></div>
+   <div class="skel" style="height:14px;width:80%"></div><div style="height:20px"></div>
+   <div class="skel" style="height:18px;width:45%"></div><div style="height:12px"></div>
+   <div class="skel" style="height:14px;width:70%"></div><div style="height:20px"></div>
+   <div class="skel" style="height:18px;width:60%"></div><div style="height:12px"></div>
+   <div class="skel" style="height:14px;width:75%"></div>
+  </div></div>
+ <div><p class="cap">SARINGAN TERLALU SEMPIT · ADA JALAN KELUAR</p>
+  <div class="card" style="padding:36px 24px;text-align:center">
+   <div style="width:56px;height:56px;border-radius:18px;background:#FFFBEB;color:#D97706;display:grid;place-items:center;font-size:26px;margin:0 auto 14px">⌕</div>
+   <b>Tidak ada hasil</b><p class="small mut" style="margin:6px 0 18px">Saringan saat ini tidak menemukan barang.</p>
+   <button class="btn">Bersihkan Saringan</button>
+  </div>
+  <p class="cap" style="margin-top:20px">OFFLINE · JUJUR, MENUNGGU</p>
+  <div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:14px;padding:14px 18px;font-size:14px">
+   <b>Offline.</b> 2 perubahan menunggu terkirim.
+  </div></div>
+</div>
+</section>
+
+<!-- COLLAPSE / NAV -->
+<section class="sec" id="collapse">
+<div style="display:flex;gap:28px;padding:28px 32px;align-items:flex-start">
+ <div><p class="cap">SIDEBAR DILIPAT · 72PX IKON</p>
+  <div style="width:72px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px 10px;display:grid;gap:6px;justify-items:center">
+   <div style="width:36px;height:36px;border-radius:10px;background:#2563EB;color:#fff;display:grid;place-items:center;font-weight:800">A</div>
+   <div style="width:48px;height:48px;border-radius:12px;background:#EFF6FF;color:#1D4ED8;display:grid;place-items:center;font-size:19px">▦</div>
+   <div style="width:48px;height:48px;border-radius:12px;color:#475569;display:grid;place-items:center;font-size:19px">▤</div>
+   <div style="width:48px;height:48px;border-radius:12px;color:#475569;display:grid;place-items:center;font-size:19px">⇥</div>
+   <div style="width:48px;height:48px;border-radius:12px;color:#475569;display:grid;place-items:center;font-size:19px">▥</div>
+   <div style="width:48px;height:48px;border-radius:12px;color:#475569;display:grid;place-items:center;font-size:19px">⚙</div>
+  </div></div>
+ <div style="flex:1"><p class="cap">PANEL PANJANG BISA DILIPAT · YANG UTAMA TERBUKA</p>
+  <div class="card" style="overflow:hidden">
+   <div class="row" style="padding:16px 20px;justify-content:space-between"><b>Ringkasan minggu ini</b><span class="mut">▾</span></div>
+   <div style="padding:0 20px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div><div class="lbl">MASUK</div><div class="num" style="font-size:24px">48</div></div>
+    <div><div class="lbl">KELUAR</div><div class="num" style="font-size:24px">35</div></div>
+    <div><div class="lbl">GANGGUAN</div><div class="num" style="font-size:24px">6</div></div>
+   </div>
+   <div class="row" style="padding:16px 20px;justify-content:space-between;border-top:1px solid #F1F5F9"><b>Riwayat perubahan</b><span class="mut">▸</span></div>
+   <div class="row" style="padding:16px 20px;justify-content:space-between;border-top:1px solid #F1F5F9"><b>Pengaturan lanjutan</b><span class="mut">▸</span></div>
+  </div>
+  <p class="cap" style="margin-top:22px">TAB · PANDANGAN SEJAJAR SATU BENDA</p>
+  <div class="card" style="padding:6px 20px 0">
+   <div class="row" style="gap:26px">
+    <span style="padding:14px 2px;border-bottom:3px solid #2563EB;font-weight:700">Ringkasan</span>
+    <span style="padding:14px 2px;color:#64748B">Anggota</span>
+    <span style="padding:14px 2px;color:#64748B">Berkas</span>
+    <span style="padding:14px 2px;color:#64748B">Riwayat</span>
+   </div>
+  </div>
+ </div>
+ <div style="width:340px"><p class="cap">GRAFIK · SATU PERTANYAAN</p>
+  <div class="card" style="padding:20px">
+   <b>Barang masuk per bulan</b>
+   <div style="display:flex;align-items:flex-end;gap:14px;height:130px;margin-top:18px">
+    <div style="flex:1;text-align:center"><div style="height:52px;background:#BFDBFE;border-radius:8px 8px 0 0"></div><div class="small mut" style="margin-top:6px">Jul</div></div>
+    <div style="flex:1;text-align:center"><div style="height:78px;background:#93C5FD;border-radius:8px 8px 0 0"></div><div class="small mut" style="margin-top:6px">Agu</div></div>
+    <div style="flex:1;text-align:center"><div style="height:64px;background:#60A5FA;border-radius:8px 8px 0 0"></div><div class="small mut" style="margin-top:6px">Sep</div></div>
+    <div style="flex:1;text-align:center"><div style="height:104px;background:#2563EB;border-radius:8px 8px 0 0"></div><div class="small mut" style="margin-top:6px">Okt</div></div>
+   </div>
+  </div>
+  <p class="cap" style="margin-top:22px">GARIS WAKTU RIWAYAT</p>
+  <div class="card" style="padding:20px">
+   <div class="row" style="align-items:flex-start"><span class="dot" style="color:#2563EB;margin-top:6px"></span><div><b class="small">Dipinjam Andi</b><div class="small mut">Hari ini 09.12</div></div></div>
+   <div style="width:2px;height:22px;background:#E2E8F0;margin-left:3px"></div>
+   <div class="row" style="align-items:flex-start"><span class="dot" style="color:#94A3B8;margin-top:6px"></span><div><b class="small">Kembali ke gudang</b><div class="small mut">24 Des 2026</div></div></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="sec" id="splash">
+<div style="display:flex;gap:28px;padding:28px;justify-content:center;align-items:flex-start;background:#F8FAFC;height:100vh">
+ <div><p class="cap">SPLASH SCREEN · LOGO TENGAH, LATAR SAMA DENGAN APLIKASI</p>
+  <div style="width:300px;height:620px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 32px rgb(15 23 42/.12)">
+   <div style="width:112px;height:112px;border-radius:28px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:52px;font-weight:800;box-shadow:0 16px 40px rgb(37 99 235/.30)">A</div>
+   <b style="font-size:22px;margin-top:22px">Aplikasi</b>
+  </div></div>
+ <div><p class="cap">SPLASH GELAP · LATAR TOKEN GELAP</p>
+  <div style="width:300px;height:620px;background:#0B1220;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 32px rgb(15 23 42/.25)">
+   <div style="width:112px;height:112px;border-radius:28px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:52px;font-weight:800">A</div>
+   <b style="font-size:22px;margin-top:22px;color:#F8FAFC">Aplikasi</b>
+  </div></div>
+ <div style="width:340px"><p class="cap">INSTALL · TOMBOL LANGSUNG DI POPUP</p>
+  <div class="card" style="padding:22px">
+   <div class="row"><div style="width:52px;height:52px;border-radius:14px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800">A</div>
+   <div><b>Pasang Aplikasi</b><div class="small mut">Buka lebih cepat dari layar utama</div></div></div>
+   <div class="row" style="margin-top:18px"><button class="btn" style="flex:1;justify-content:center">Nanti</button>
+   <button class="btn btn-p" style="flex:1;justify-content:center">Install</button></div>
+  </div>
+  <p class="cap" style="margin-top:22px">IKON MASKABLE · AMAN DI ZONA TENGAH</p>
+  <div class="row" style="gap:16px">
+   <div style="width:84px;height:84px;border-radius:50%;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800">A</div>
+   <div style="width:84px;height:84px;border-radius:22px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800">A</div>
+   <div style="width:84px;height:84px;border-radius:50% 50% 22px 22px;background:#2563EB;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800">A</div>
+  </div>
+  <p class="cap" style="margin-top:22px">VERSI BARU SIAP</p>
+  <div style="background:#0F172A;color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;font-size:14px">
+   <span>Versi baru siap</span><b style="color:#93C5FD">Muat Ulang</b></div>
+ </div>
+</div>
+</section>
+<!-- STICKY HEADER + ANTI DUPLIKAT -->
+<section class="sec" id="sticky">
+<div style="padding:28px 32px">
+ <p class="cap">STICKY HEADER · JUDUL DAN LABEL SATU TEMPAT, TIDAK DOBEL</p>
+ <div style="display:grid;grid-template-columns:340px 340px 1fr;gap:20px;align-items:start">
+  <div>
+   <p class="cap">POSISI PALING ATAS · HEADER RATA TANPA BAYANGAN</p>
+   <div class="card" style="overflow:hidden">
+    <div class="row" style="height:56px;padding:0 16px;justify-content:space-between;background:#fff">
+     <b style="font-size:20px">Barang</b><span style="font-size:20px;color:#475569">⌕&ensp;⋯&ensp;</span><span class="av" style="width:32px;height:32px">FR</span>
+    </div>
+    <div style="padding:14px 16px 16px">
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div class="card" style="padding:14px"><div class="lbl">SEMUA</div><div class="num" style="font-size:24px;margin-top:4px">1.250</div></div>
+      <div class="card" style="padding:14px;border:2px solid #2563EB"><div class="lbl" style="color:#1D4ED8">MENIPIS</div><div class="num" style="font-size:24px;margin-top:4px">37</div></div>
+     </div>
+     <div class="row" style="gap:8px;margin-bottom:14px"><span class="chip on">Semua</span><span class="chip">Tersedia</span><span class="chip">Menipis</span></div>
+     <div class="row" style="padding:13px 2px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Laptop Lenovo ThinkPad</b><div class="small mut">Gedung A · R.201 · Stok 3</div></div><span class="badge b-warn"><span class="dot"></span>Menipis</span></div>
+     <div class="row" style="padding:13px 2px;justify-content:space-between"><div><b>Proyektor Epson</b><div class="small mut">Gedung A · R.105 · Stok 2</div></div><span class="badge b-warn"><span class="dot"></span>Menipis</span></div>
+    </div>
+   </div>
+   <p class="small mut" style="margin-top:10px">Judul hanya di header. Isi langsung kartu dan daftar, tanpa judul besar lagi.</p>
+  </div>
+  <div>
+   <p class="cap">SUDAH DIGULIR · HEADER DAN CHIP MENEMPEL</p>
+   <div class="card" style="overflow:hidden">
+    <div class="row" style="height:56px;padding:0 16px;justify-content:space-between;background:#fff;border-bottom:1px solid #E2E8F0;box-shadow:0 6px 16px rgb(15 23 42/.08)">
+     <b style="font-size:20px">Barang</b><span style="font-size:20px;color:#475569">⌕&ensp;⋯&ensp;</span><span class="av" style="width:32px;height:32px">FR</span>
+    </div>
+    <div class="row" style="gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #F1F5F9"><span class="chip on">Semua</span><span class="chip">Tersedia</span><span class="chip">Menipis</span><span class="mut">›</span></div>
+    <div style="padding:6px 16px 16px">
+     <div class="row" style="padding:13px 2px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Switch MikroTik</b><div class="small mut">Server · Stok 1</div></div><span class="badge b-bad"><span class="dot"></span>Habis</span></div>
+     <div class="row" style="padding:13px 2px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>Printer HP LaserJet</b><div class="small mut">Gedung C · TU · Stok 4</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+     <div class="row" style="padding:13px 2px;border-bottom:1px solid #F1F5F9;justify-content:space-between"><div><b>AC Daikin 1 PK</b><div class="small mut">Gedung B · R.301 · Stok 6</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+     <div class="row" style="padding:13px 2px;justify-content:space-between"><div><b>Kursi Kuliah Chitose</b><div class="small mut">Gedung B · Stok 8</div></div><span class="badge b-ok"><span class="dot"></span>Tersedia</span></div>
+    </div>
+   </div>
+   <p class="small mut" style="margin-top:10px">Garis pemisah dan bayangan tipis muncul saat menggulir. Judul, cari, titik tiga, profil tetap terlihat.</p>
+  </div>
+  <div class="card" style="padding:20px">
+   <p class="cap">AUDIT DUPLIKAT SATU LAYAR</p>
+   <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Judul satu tempat, di header</div>
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Label tidak diulang subteks atau placeholder</div>
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Angka satu tempat, di kartu statistik</div>
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Tombol tambah satu, pencarian satu</div>
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Saringan satu jalan, chip saja</div>
+    <div class="row"><span style="color:#16A34A;font-weight:800">✓</span> Menu satu tempat, pengaturan satu tempat</div>
+    <div class="row"><span style="color:#DC2626;font-weight:800">✕</span><span class="mut">Tab dalam tab, kartu dalam kartu, dialog atas dialog</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+<script>
+const s=new URLSearchParams(location.search).get('s')||'desktop';
+document.getElementById(s).classList.add('on');
+</script>
+</body></html>
