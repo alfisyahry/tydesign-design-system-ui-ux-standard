@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README rewritten as a detailed product page: the problem, who it is for,
+  real-world behavior coverage, proof by tests. Standard unchanged (3.2.2).
+
 ## 3.2.2 — 2026-12-26
 
 Three small fixes from the Windows audit of 3.2.1. No new chapters.
